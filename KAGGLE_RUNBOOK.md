@@ -72,6 +72,17 @@ python -m pytest -v tests/test_ssl_pipeline.py
 ```
 **Check:** Confirm **`6 passed`** (including `cnpm.data` imports). Do not start training if any test fails or errors.
 
+### Cell 2B — Pre-Download Datasets Safely (Prevents `torchvision` Network Hangs)
+`torchvision`'s built-in downloader has no socket timeout and can hang silently if `cs.toronto.edu` or `ai.stanford.edu` drops a connection. Run `curl` with automatic stall retry (`-C -` resumes partial files) before training:
+```python
+!mkdir -p data
+# For CIFAR-100 (~169 MB):
+!curl -fL --retry 5 --retry-delay 5 --speed-limit 10000 --speed-time 20 -C - https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz -o data/cifar-100-python.tar.gz
+# For STL-10 (~2.64 GB, only needed if running STL-10 in this session):
+!curl -fL --retry 5 --retry-delay 5 --speed-limit 20000 --speed-time 30 -C - https://ai.stanford.edu/~acoates/stl10/stl10_binary.tar.gz -o data/stl10_binary.tar.gz
+```
+*(Tip: Once downloaded once, you can save `data/` as a private Kaggle Dataset and copy/symlink it into `/kaggle/working/data` in future sessions in seconds.)*
+
 ### Cell 3 — Run Your Assigned Training Job(s)
 > **Important:** Use **`!python -u`** (NOT `%%bash`) for training cells! Kaggle's `%%bash` magic buffers stdout until the entire cell finishes, making it look frozen for hours even while training is running. `!python -u` streams every epoch live.
 
