@@ -325,6 +325,11 @@ def train_level_b(
     records: List[Dict[str, Any]] = []
     max_batches_limit = config.get("max_batches_per_epoch")
     run_start_time = time.perf_counter()
+    print(
+        f"[{run_name}] starting on {device} ({hardware_info.get('gpu_name') or 'CPU'}) | "
+        f"batches/epoch={len(ssl_loader)} | epochs={start_epoch}..{epochs}",
+        flush=True,
+    )
 
     for epoch in range(start_epoch, epochs + 1):
         model.train()

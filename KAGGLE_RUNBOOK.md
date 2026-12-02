@@ -73,14 +73,14 @@ python -m pytest -v tests/test_ssl_pipeline.py
 **Check:** Confirm **`6 passed`** (including `cnpm.data` imports). Do not start training if any test fails or errors.
 
 ### Cell 3 — Run Your Assigned Training Job(s)
-Put `%%bash` and `set -e` at the top of the cell so you can paste commands directly without `!`:
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 0 --auto-resume
+> **Important:** Use **`!python -u`** (NOT `%%bash`) for training cells! Kaggle's `%%bash` magic buffers stdout until the entire cell finishes, making it look frozen for hours even while training is running. `!python -u` streams every epoch live.
+
+Run **1–2 commands per cell/session** (use `&&` so it stops on error while still streaming live):
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 0 --auto-resume && python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 0 --auto-resume
 ```
-* **First-epoch timing check:** Run just 1–2 jobs first and watch the first epoch printout:
+* **First-epoch timing check:** Run just 1–2 jobs first and watch the startup line and epoch 1 printout:
+  `[cifar100_simclr_seed0] starting on cuda (Tesla ...) | batches/epoch=195 | epochs=1..100`
   `[cifar100_simclr_seed0] ep 001/100 | loss=... | XX.Xs | ...`
   Multiply `XX.Xs` by `100` (CIFAR-100) or `50` (STL-10) plus ~30s for periodic probing to see how many runs fit in one 12-hour Kaggle session and your 30-hour weekly quota.
 * **Do not queue more runs in one notebook than fit inside 11 hours**, so the notebook finishes cleanly and saves its outputs.
@@ -153,93 +153,77 @@ Verify every item below:
 ## 6. Copy-Paste Commands for All 4 Accounts
 
 > **Important:**
-> * Each block below includes `%%bash` and `set -e` so you can paste it directly into a Kaggle code cell.
-> * **Split into multiple notebook sessions if needed** so no single session exceeds ~11 hours.
+> * Run each command with **`!python -u`** (NOT `%%bash`) so Kaggle streams epoch logs live instead of hiding output until the whole cell exits.
+> * **Run 1–2 commands per Kaggle session/commit** so each finishes comfortably under the 12-hour limit.
 > * **Run Phase 1 first.** Do **not** run Phase 2 (`--method bpso_cnpm`) until Natnael & Welela push `cnpm/engine/bpso_cnpm.py` and you re-run Cell 1B to pull it.
 
 ### Account 1 — Phase 1 (Run Now; start with Priority 1 first)
-```bash
-%%bash
-set -e
+```python
 # Priority 1: Snapshots + baseline SimCLR (run these two first and share snapshots!)
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 0 --auto-resume
 
 # Remaining Phase 1
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method simclr --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method simclr --seed 2 --auto-resume
 ```
 
 ### Account 1 — Phase 2 (Day 2+ after engine merge)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 0 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 0 --auto-resume
 ```
 
 ### Account 2 — Phase 1 (Run Now)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 2 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method random_k --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method random_k --seed 2 --auto-resume
 ```
 
 ### Account 2 — Phase 2 (Day 2+ after engine merge)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 0 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 0 --auto-resume
 ```
 
 ### Account 3 — Phase 1 (Run Now)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 2 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method topk --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method dcl --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method topk --seed 2 --auto-resume
 ```
 
 ### Account 3 — Phase 2 (Day 2+ after engine merge)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 1 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method bpso_cnpm --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 1 --auto-resume
 ```
 
 ### Account 4 — Phase 1 (Run Now)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 0 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 2 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 1 --auto-resume
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 2 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_cifar100.yaml --method hcl --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 0 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method dcl --seed 2 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 1 --auto-resume
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method hcl --seed 2 --auto-resume
 ```
 
 ### Account 4 — Phase 2 (Day 2+ after engine merge)
-```bash
-%%bash
-set -e
-python -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 2 --auto-resume
+```python
+!python -u -m experiments.level_b --config configs/level_b_stl10.yaml --method bpso_cnpm --seed 2 --auto-resume
 ```
