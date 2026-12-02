@@ -1,0 +1,23 @@
+# Python / PyTorch
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Data, checkpoints, large artifacts (root-anchored so cnpm/data/ is tracked)
+/data/
+/datasets/
+/checkpoints/
+/checkpoints_tune/
+/snapshots/
+*.pt
+*.pth
+*.ckpt
+
+# Environment
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
