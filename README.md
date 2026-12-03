@@ -4,14 +4,14 @@ AAU SITE | Selected Topics in AI (`ST-AI-2026`) | Assignment 2, Part 2 (Group 03
 
 ## Repository Layout
 
-- `cnpm/engine/` — From-scratch batched PyTorch BPSO-CNPM optimizer (`bpso_cnpm.py`, `operators.py`, `fitness.py`)
-- `cnpm/baselines/` — Level A discrete optimizer baselines and exact CP-SAT reference (`optimizers.py`, `exact_ref.py`)
-- `cnpm/ssl/` — Level B ResNet-18 SimCLR model, losses, training loop, linear probe, and kNN evaluator (`simclr.py`, `losses.py`, `train.py`, `linear_probe.py`)
-- `cnpm/data/` — CIFAR-100 and STL-10 data loaders and SimCLR augmentations (`loaders.py`)
-- `experiments/` — Experiment CLI entrypoints (`level_a.py`, `level_b.py`, `ablation.py`, `scaling.py`)
-- `analysis/` — Statistical analysis and vector figure generation (`stats.py`, `plots.py`)
-- `configs/` — YAML experiment configurations
-- `tests/` — Unit and integration tests
+- `cnpm/engine/`: From-scratch batched PyTorch BPSO-CNPM optimizer (`bpso_cnpm.py`, `operators.py`, `fitness.py`)
+- `cnpm/baselines/`: Level A discrete optimizer baselines and exact CP-SAT reference (`optimizers.py`, `exact_ref.py`)
+- `cnpm/ssl/`: Level B ResNet-18 SimCLR model, losses, training loop, linear probe, and kNN evaluator (`simclr.py`, `losses.py`, `train.py`, `linear_probe.py`)
+- `cnpm/data/`: CIFAR-100 and STL-10 data loaders and SimCLR augmentations (`loaders.py`)
+- `experiments/`: Experiment CLI entrypoints (`level_a.py`, `level_b.py`, `ablation.py`, `scaling.py`)
+- `analysis/`: Statistical analysis and vector figure generation (`stats.py`, `plots.py`)
+- `configs/`: YAML experiment configurations
+- `tests/`: Unit and integration tests
 
 ## Setup & Verification
 
