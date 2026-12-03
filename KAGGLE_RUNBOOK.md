@@ -52,15 +52,45 @@ print("GPU:", torch.cuda.get_device_name(0), "| torch:", torch.__version__, "| c
 ### Cell 1B — Clone Repo Into `/kaggle/working` (Bash cell, no `cd` needed)
 *(Kaggle's `/kaggle/working/` always has a hidden `.virtual_documents/` folder, which makes `git clone ... .` fail. Cloning into `/tmp` and moving `.git` avoids that error and never deletes untracked `checkpoints/`, `logs/`, or `snapshots/`.)*
 ```bash
-%%bash
-set -e
-rm -rf /tmp/BPSO-CNPM .git
-git clone https://github.com/nateyuel/ST-AI-2026-A2-Group03-BPSO-CNPM.git /tmp/BPSO-CNPM
-mv /tmp/BPSO-CNPM/.git .
-git reset --hard HEAD
-rm -rf /tmp/BPSO-CNPM
-git rev-parse --short HEAD
-pip install -q pyyaml
+from kaggle_secrets import UserSecretsClient
+import os
+import subprocess
+
+# Get GitHub token from Kaggle Secrets
+token = UserSecretsClient().get_secret("GITHUB_TOKEN")
+
+# Configure authentication
+env = os.environ.copy()
+import base64
+
+env["GIT_CONFIG_COUNT"] = "1"
+env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
+env["GIT_CONFIG_VALUE_0"] = (
+    "AUTHORIZATION: basic " +
+    base64.b64encode(f"x-access-token:{token}".encode()).decode()
+)
+
+# Clone private repository
+subprocess.run([
+    "git", "clone",
+    "https://github.com/nateyuel/ST-AI-2026-A2-Group03-BPSO-CNPM.git",
+    "/tmp/BPSO-CNPM"
+], env=env, check=True)
+
+# Move Git history to Kaggle working directory
+subprocess.run(["mv", "/tmp/BPSO-CNPM/.git", "."], check=True)
+
+# Reset working directory to repository state
+subprocess.run(["git", "reset", "--hard", "HEAD"], check=True)
+
+# Clean temporary directory
+subprocess.run(["rm", "-rf", "/tmp/BPSO-CNPM"], check=True)
+
+# Display commit hash
+subprocess.run(["git", "rev-parse", "--short", "HEAD"], check=True)
+
+# Install dependencies
+subprocess.run(["pip", "install", "-q", "pyyaml"], check=True)
 ```
 *(Note: `torch`, `torchvision`, `numpy`, `tqdm`, and `pytest` are already pre-installed on Kaggle.)*
 
@@ -75,11 +105,24 @@ python -m pytest -v tests/test_ssl_pipeline.py
 ### Cell 2B — Pre-Download Datasets Safely (Prevents `torchvision` Network Hangs)
 `torchvision`'s built-in downloader has no socket timeout and can hang silently if `cs.toronto.edu` or `ai.stanford.edu` drops a connection. Run `curl` with automatic stall retry (`-C -` resumes partial files) before training:
 ```python
-!mkdir -p data
-# For CIFAR-100 (~169 MB):
-!curl -fL --retry 5 --retry-delay 5 --speed-limit 10000 --speed-time 20 -C - https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz -o data/cifar-100-python.tar.gz
-# For STL-10 (~2.64 GB, only needed if running STL-10 in this session):
-!curl -fL --retry 5 --retry-delay 5 --speed-limit 20000 --speed-time 30 -C - https://ai.stanford.edu/~acoates/stl10/stl10_binary.tar.gz -o data/stl10_binary.tar.gz
+import os, subprocess
+
+os.makedirs("data", exist_ok=True)
+if not os.path.exists("data/cifar-100-python"):
+    subprocess.run([
+        "curl", "-fL", "--retry", "5", "--retry-delay", "5",
+        "--speed-limit", "10000", "--speed-time", "20",
+        "https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz",
+        "-o", "data/cifar-100-python.tar.gz",
+    ], check=True)
+
+if not os.path.exists("data/stl10_binary"):
+    subprocess.run([
+        "curl", "-fL", "--retry", "5", "--retry-delay", "5",
+        "--speed-limit", "20000", "--speed-time", "30",
+        "https://ai.stanford.edu/~acoates/stl10/stl10_binary.tar.gz",
+        "-o", "data/stl10_binary.tar.gz",
+    ], check=True)
 ```
 *(Tip: Once downloaded once, you can save `data/` as a private Kaggle Dataset and copy/symlink it into `/kaggle/working/data` in future sessions in seconds.)*
 
