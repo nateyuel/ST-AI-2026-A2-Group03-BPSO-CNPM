@@ -1,0 +1,1 @@
+{"signature":"8f7093eb8d41099642c963552679ad29d10f9bacdeafa07ac29ca9284abc4cd4","case":{"snapshot":"snapshots/cifar100_simclr_seed0_ep100.pt","batch_size":128,"pool_size":24,"num_negatives":4},"status":"complete","rows":30,"mean_runtime_seconds":0.346259616400251,"peak_process_rss_mb":257.97265625}
