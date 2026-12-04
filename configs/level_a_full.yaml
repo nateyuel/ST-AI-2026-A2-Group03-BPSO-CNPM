@@ -1,0 +1,37 @@
+# Full assignment protocol. Every stochastic optimizer gets 1000 evaluations.
+snapshots:
+  - snapshots/cifar100_simclr_seed0_ep010.pt
+  - snapshots/cifar100_simclr_seed0_ep050.pt
+  - snapshots/cifar100_simclr_seed0_ep100.pt
+  - snapshots/stl10_simclr_seed0_ep010.pt
+  - snapshots/stl10_simclr_seed0_ep050.pt
+anchors: 50
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+instance_seed: 0
+pool_sizes: [24, 128, 512]
+negative_counts: [4, 16, 32]
+budget: 1000
+workers: 3
+cpu_threads_per_worker: 1
+reference_time_limit_seconds: 5.0
+reference_integer_scale: 100000000
+bpso:
+  swarm_size: 20
+  num_iters: 50
+  stagnation_q: 5
+  lambda_div: 0.5
+  lambda_fn: 1.0
+  lambda_cur: 1.0
+sensitivity:
+  lambda_div: [0.0, 0.25, 0.5, 1.0]
+  lambda_fn: [0.0, 0.5, 1.0, 2.0]
+scaling:
+  snapshots:
+    - snapshots/cifar100_simclr_seed0_ep100.pt
+    - snapshots/stl10_simclr_seed0_ep050.pt
+  batch_sizes: [64, 128, 256, 512]
+  pool_sizes: [24, 128, 512]
+  negatives_by_pool: {24: 4, 128: 32, 512: 32}
+  num_iters: 15
+  cpu_threads: 1
+  device: cpu

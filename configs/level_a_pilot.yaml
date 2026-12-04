@@ -1,0 +1,21 @@
+# Development pilot, not the final 30-seed / 50-anchor benchmark.
+snapshots:
+  - snapshots/cifar100_simclr_seed0_ep010.pt
+  - snapshots/stl10_simclr_seed0_ep010.pt
+cases:
+  - {pool_size: 24, num_negatives: 4}
+anchors: 3
+seeds: [0, 1]
+instance_seed: 0
+budget: 1000
+cpu_threads: 2
+reference: enumeration
+max_exact_subsets: 200000
+methods: [random_k, topk, window_topk, vanilla_bpso, binary_ga, simulated_annealing, bpso_cnpm]
+bpso:
+  swarm_size: 20
+  num_iters: 50
+  stagnation_q: 5
+  lambda_div: 0.5
+  lambda_fn: 1.0
+  lambda_cur: 1.0
