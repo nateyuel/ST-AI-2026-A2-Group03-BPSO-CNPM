@@ -1,0 +1,1 @@
+{"python":"3.11.16","platform":"Linux-7.0.0-44-generic-x86_64-with-glibc2.43","packages":{"torch":"2.11.0+cpu","numpy":"2.4.6","ortools":"9.15.6755","pyyaml":"6.0.4"},"note":"CPU scaling only; this suite does not establish GPU runtime or GPU memory."}

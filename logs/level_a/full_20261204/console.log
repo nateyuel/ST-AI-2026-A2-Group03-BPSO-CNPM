@@ -1,0 +1,953 @@
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p24_k4: seed 30/30
+benchmark cifar100_simclr_seed0_ep010 p24_k16: seed 30/30
+benchmark: 1/40 cases complete
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 15/30
+benchmark: 2/40 cases complete
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p128_k4: seed 30/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p128_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep010 p128_k32: seed 30/30
+benchmark: 3/40 cases complete
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 5/30
+benchmark: 4/40 cases complete
+benchmark: 5/40 cases complete
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep010 p512_k4: seed 30/30
+benchmark: 6/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p24_k4: seed 30/30
+benchmark: 7/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep010 p512_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 15/30
+benchmark: 8/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep010 p512_k32: seed 30/30
+benchmark: 9/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p24_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 5/30
+benchmark: 10/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p128_k4: seed 30/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p128_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p128_k32: seed 30/30
+benchmark: 11/40 cases complete
+benchmark: 12/40 cases complete
+benchmark: 13/40 cases complete
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p512_k4: seed 30/30
+benchmark: 14/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep050 p512_k16: seed 30/30
+benchmark: 15/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p24_k4: seed 30/30
+benchmark: 16/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep050 p512_k32: seed 30/30
+benchmark: 17/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p24_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 10/30
+benchmark: 18/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p128_k4: seed 30/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p128_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p128_k32: seed 30/30
+benchmark: 19/40 cases complete
+benchmark: 20/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 5/30
+benchmark: 21/40 cases complete
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 5/30
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 10/30
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 15/30
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p512_k4: seed 30/30
+benchmark: 22/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 20/30
+benchmark cifar100_simclr_seed0_ep100 p512_k16: seed 30/30
+benchmark: 23/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 25/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p24_k4: seed 30/30
+benchmark: 24/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p24_k16: seed 30/30
+benchmark cifar100_simclr_seed0_ep100 p512_k32: seed 30/30
+benchmark: 25/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 15/30
+benchmark: 26/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p128_k4: seed 30/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p128_k16: seed 30/30
+benchmark stl10_simclr_seed0_ep010 p128_k32: seed 30/30
+benchmark: 27/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 5/30
+benchmark: 28/40 cases complete
+benchmark: 29/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 15/30
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 25/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 20/30
+benchmark stl10_simclr_seed0_ep010 p512_k4: seed 30/30
+benchmark: 30/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p24_k4: seed 30/30
+benchmark: 31/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep010 p512_k16: seed 30/30
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 10/30
+benchmark: 32/40 cases complete
+benchmark stl10_simclr_seed0_ep010 p512_k32: seed 30/30
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 15/30
+benchmark: 33/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 5/30
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep050 p24_k16: seed 30/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 15/30
+benchmark: 34/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 5/30
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p128_k4: seed 30/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p128_k16: seed 30/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p128_k32: seed 30/30
+benchmark: 35/40 cases complete
+benchmark: 36/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 5/30
+benchmark: 37/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 5/30
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 5/30
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 10/30
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 15/30
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 20/30
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p512_k4: seed 30/30
+benchmark: 38/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 25/30
+benchmark stl10_simclr_seed0_ep050 p512_k16: seed 30/30
+benchmark: 39/40 cases complete
+benchmark stl10_simclr_seed0_ep050 p512_k32: seed 30/30
+benchmark: 40/40 cases complete
+ablation cifar100_simclr_seed0_ep010 full: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 5/30
+ablation cifar100_simclr_seed0_ep010 full: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 10/30
+ablation cifar100_simclr_seed0_ep010 full: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 15/30
+ablation cifar100_simclr_seed0_ep010 full: seed 20/30
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 20/30
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 20/30
+ablation cifar100_simclr_seed0_ep010 full: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 25/30
+ablation cifar100_simclr_seed0_ep010 full: seed 30/30
+ablation: 1/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o2: seed 30/30
+ablation: 2/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o1: seed 30/30
+ablation: 3/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 20/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 20/30
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o3: seed 30/30
+ablation: 4/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 20/30
+ablation cifar100_simclr_seed0_ep010 without_o4: seed 30/30
+ablation: 5/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o5: seed 30/30
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 15/30
+ablation: 6/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 20/30
+ablation cifar100_simclr_seed0_ep050 full: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 5/30
+ablation cifar100_simclr_seed0_ep050 full: seed 10/30
+ablation cifar100_simclr_seed0_ep010 without_o6: seed 30/30
+ablation cifar100_simclr_seed0_ep050 full: seed 15/30
+ablation: 7/40 cases complete
+ablation cifar100_simclr_seed0_ep050 full: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 5/30
+ablation cifar100_simclr_seed0_ep050 full: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 10/30
+ablation cifar100_simclr_seed0_ep050 full: seed 30/30
+ablation: 8/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 15/30
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 5/30
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o1: seed 30/30
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 15/30
+ablation: 9/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o2: seed 30/30
+ablation: 10/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 5/30
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o3: seed 30/30
+ablation: 11/40 cases complete
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 5/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o4: seed 30/30
+ablation: 12/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 5/30
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 10/30
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 25/30
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 20/30
+ablation cifar100_simclr_seed0_ep050 without_o5: seed 30/30
+ablation: 13/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 25/30
+ablation cifar100_simclr_seed0_ep010 without_o7: seed 30/30
+ablation: 14/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o6: seed 30/30
+ablation: 15/40 cases complete
+ablation cifar100_simclr_seed0_ep100 full: seed 5/30
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 5/30
+ablation cifar100_simclr_seed0_ep100 full: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 10/30
+ablation cifar100_simclr_seed0_ep100 full: seed 15/30
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 5/30
+ablation cifar100_simclr_seed0_ep100 full: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 20/30
+ablation cifar100_simclr_seed0_ep100 full: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 25/30
+ablation cifar100_simclr_seed0_ep100 full: seed 30/30
+ablation: 16/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o1: seed 30/30
+ablation: 17/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 5/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 5/30
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 15/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 15/30
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o3: seed 30/30
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 15/30
+ablation: 18/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o2: seed 30/30
+ablation: 19/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 5/30
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 5/30
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 15/30
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 15/30
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o4: seed 30/30
+ablation: 20/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 5/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o5: seed 30/30
+ablation: 21/40 cases complete
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 15/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 20/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o6: seed 30/30
+ablation: 22/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 5/30
+ablation stl10_simclr_seed0_ep010 full: seed 5/30
+ablation cifar100_simclr_seed0_ep050 without_o7: seed 30/30
+ablation: 23/40 cases complete
+ablation stl10_simclr_seed0_ep010 full: seed 10/30
+ablation stl10_simclr_seed0_ep010 without_o1: seed 5/30
+ablation stl10_simclr_seed0_ep010 full: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o1: seed 10/30
+ablation stl10_simclr_seed0_ep010 full: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o1: seed 15/30
+ablation stl10_simclr_seed0_ep010 full: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 10/30
+ablation stl10_simclr_seed0_ep010 without_o1: seed 20/30
+ablation stl10_simclr_seed0_ep010 full: seed 30/30
+ablation: 24/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o1: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o2: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o1: seed 30/30
+ablation: 25/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o2: seed 10/30
+ablation stl10_simclr_seed0_ep010 without_o3: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o2: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o3: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o2: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o3: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o2: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o3: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o2: seed 30/30
+ablation: 26/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o3: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o4: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o3: seed 30/30
+ablation: 27/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o4: seed 10/30
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o4: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o4: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 10/30
+ablation stl10_simclr_seed0_ep010 without_o4: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o4: seed 30/30
+ablation: 28/40 cases complete
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o6: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o6: seed 10/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o6: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o5: seed 30/30
+ablation: 29/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o6: seed 20/30
+ablation stl10_simclr_seed0_ep010 without_o6: seed 25/30
+ablation cifar100_simclr_seed0_ep100 without_o7: seed 30/30
+ablation: 30/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o6: seed 30/30
+ablation: 31/40 cases complete
+ablation stl10_simclr_seed0_ep050 full: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o1: seed 5/30
+ablation stl10_simclr_seed0_ep050 full: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o1: seed 10/30
+ablation stl10_simclr_seed0_ep050 full: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o7: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o1: seed 15/30
+ablation stl10_simclr_seed0_ep050 full: seed 20/30
+ablation stl10_simclr_seed0_ep050 full: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o1: seed 20/30
+ablation stl10_simclr_seed0_ep050 full: seed 30/30
+ablation stl10_simclr_seed0_ep050 without_o1: seed 25/30
+ablation: 32/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o1: seed 30/30
+ablation: 33/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o2: seed 5/30
+ablation stl10_simclr_seed0_ep010 without_o7: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o2: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o2: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o2: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o2: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 25/30
+ablation stl10_simclr_seed0_ep010 without_o7: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o2: seed 30/30
+ablation stl10_simclr_seed0_ep050 without_o3: seed 30/30
+ablation: 34/40 cases complete
+ablation: 35/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o4: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o5: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o4: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o5: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o4: seed 15/30
+ablation stl10_simclr_seed0_ep010 without_o7: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o4: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o5: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o4: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o5: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o4: seed 30/30
+ablation: 36/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o5: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o6: seed 5/30
+ablation stl10_simclr_seed0_ep050 without_o6: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o5: seed 30/30
+ablation stl10_simclr_seed0_ep010 without_o7: seed 25/30
+ablation: 37/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o6: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o6: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o6: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o6: seed 30/30
+ablation: 38/40 cases complete
+ablation stl10_simclr_seed0_ep010 without_o7: seed 30/30
+ablation stl10_simclr_seed0_ep050 without_o7: seed 5/30
+ablation: 39/40 cases complete
+ablation stl10_simclr_seed0_ep050 without_o7: seed 10/30
+ablation stl10_simclr_seed0_ep050 without_o7: seed 15/30
+ablation stl10_simclr_seed0_ep050 without_o7: seed 20/30
+ablation stl10_simclr_seed0_ep050 without_o7: seed 25/30
+ablation stl10_simclr_seed0_ep050 without_o7: seed 30/30
+ablation: 40/40 cases complete
+sensitivity cifar100_simclr_seed0_ep010 default: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 default: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 default: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 default: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 default: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 k4: seed 30/30
+sensitivity cifar100_simclr_seed0_ep010 default: seed 30/30
+sensitivity: 1/50 cases complete
+sensitivity: 2/50 cases complete
+sensitivity cifar100_simclr_seed0_ep010 k32: seed 30/30
+sensitivity: 3/50 cases complete
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_0.25: seed 30/30
+sensitivity: 4/50 cases complete
+sensitivity: 5/50 cases complete
+sensitivity cifar100_simclr_seed0_ep010 lambda_div_1.0: seed 30/30
+sensitivity: 6/50 cases complete
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.5: seed 30/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_0.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep010 lambda_fn_2.0: seed 30/30
+sensitivity: 7/50 cases complete
+sensitivity: 8/50 cases complete
+sensitivity: 9/50 cases complete
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 5/30
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 10/30
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 15/30
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 20/30
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 25/30
+sensitivity cifar100_simclr_seed0_ep010 percentile_window: seed 30/30
+sensitivity cifar100_simclr_seed0_ep050 default: seed 30/30
+sensitivity cifar100_simclr_seed0_ep050 k4: seed 30/30
+sensitivity: 10/50 cases complete
+sensitivity: 11/50 cases complete
+sensitivity: 12/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_0.25: seed 30/30
+sensitivity cifar100_simclr_seed0_ep050 k32: seed 30/30
+sensitivity: 13/50 cases complete
+sensitivity: 14/50 cases complete
+sensitivity: 15/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_div_1.0: seed 30/30
+sensitivity: 16/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.5: seed 30/30
+sensitivity: 17/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_0.0: seed 30/30
+sensitivity: 18/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 default: seed 5/30
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 default: seed 10/30
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 default: seed 15/30
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 default: seed 20/30
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 25/30
+sensitivity cifar100_simclr_seed0_ep050 lambda_fn_2.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 default: seed 25/30
+sensitivity: 19/50 cases complete
+sensitivity cifar100_simclr_seed0_ep050 percentile_window: seed 30/30
+sensitivity: 20/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 default: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 5/30
+sensitivity: 21/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 k4: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 25/30
+sensitivity: 22/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 k32: seed 30/30
+sensitivity: 23/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 5/30
+sensitivity: 24/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_0.25: seed 30/30
+sensitivity: 25/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_div_1.0: seed 30/30
+sensitivity: 26/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.0: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 10/30
+sensitivity: 27/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 10/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 20/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 15/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 25/30
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_0.5: seed 30/30
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 20/30
+sensitivity: 28/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 lambda_fn_2.0: seed 30/30
+sensitivity: 29/50 cases complete
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 k4: seed 5/30
+sensitivity cifar100_simclr_seed0_ep100 percentile_window: seed 30/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 10/30
+sensitivity: 30/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 k4: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 k4: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 k4: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 k4: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 default: seed 30/30
+sensitivity: 31/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 k4: seed 30/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 20/30
+sensitivity: 32/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 k32: seed 30/30
+sensitivity: 33/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.0: seed 30/30
+sensitivity: 34/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_0.25: seed 30/30
+sensitivity: 35/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_div_1.0: seed 30/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 10/30
+sensitivity: 36/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.0: seed 30/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_0.5: seed 30/30
+sensitivity: 37/50 cases complete
+sensitivity: 38/50 cases complete
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 default: seed 5/30
+sensitivity stl10_simclr_seed0_ep010 lambda_fn_2.0: seed 30/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 10/30
+sensitivity: 39/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 default: seed 10/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 k4: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 default: seed 15/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 k4: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 default: seed 20/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 k4: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 default: seed 25/30
+sensitivity stl10_simclr_seed0_ep010 percentile_window: seed 30/30
+sensitivity stl10_simclr_seed0_ep050 k4: seed 20/30
+sensitivity: 40/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 default: seed 30/30
+sensitivity: 41/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 k4: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 k32: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 k4: seed 30/30
+sensitivity: 42/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 k32: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 k32: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 k32: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 k32: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 k32: seed 30/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.0: seed 30/30
+sensitivity: 43/50 cases complete
+sensitivity: 44/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_0.25: seed 30/30
+sensitivity: 45/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_div_1.0: seed 30/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 20/30
+sensitivity: 46/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.0: seed 30/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 5/30
+sensitivity: 47/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_0.5: seed 30/30
+sensitivity: 48/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 5/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 10/30
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 15/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 20/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 25/30
+sensitivity stl10_simclr_seed0_ep050 lambda_fn_2.0: seed 30/30
+sensitivity: 49/50 cases complete
+sensitivity stl10_simclr_seed0_ep050 percentile_window: seed 30/30
+sensitivity: 50/50 cases complete
+scaling: 1/16 cases complete
+scaling: 2/16 cases complete
+scaling: 3/16 cases complete
+scaling: 4/16 cases complete
+scaling: 5/16 cases complete
+scaling: 6/16 cases complete
+scaling: 7/16 cases complete
+scaling: 8/16 cases complete
+scaling: 9/16 cases complete
+scaling: 10/16 cases complete
+scaling: 11/16 cases complete
+scaling: 12/16 cases complete
+scaling: 13/16 cases complete
+scaling: 14/16 cases complete
+scaling: 15/16 cases complete
+scaling: 16/16 cases complete
+PASS: full study verification
+{
+  "status": "complete",
+  "studies": {
+    "benchmark": {
+      "cases": 40,
+      "rows": 420000,
+      "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20"
+    },
+    "ablation": {
+      "cases": 40,
+      "rows": 60000,
+      "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20"
+    },
+    "sensitivity": {
+      "cases": 50,
+      "rows": 75000,
+      "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20"
+    },
+    "scaling": {
+      "cases": 16,
+      "rows": 480
+    }
+  },
+  "uncertainty_unit": "seed means over the fixed sampled anchors; not individual anchors",
+  "gpu_scaling_completed": false
+}

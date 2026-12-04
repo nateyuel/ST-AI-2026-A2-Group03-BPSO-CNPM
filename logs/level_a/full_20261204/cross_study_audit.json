@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "exact_default_run_matches": {
+    "ablation": 7500,
+    "sensitivity": 7500
+  },
+  "fields_compared": [
+    "snapshot_sha256",
+    "source_sha256",
+    "anchor_index",
+    "selected_pool_positions",
+    "fitness",
+    "common_objective_fitness",
+    "fnr_selected",
+    "mean_hardness",
+    "convergence"
+  ],
+  "script_sha256": "4846cec7bbaca71983050b0d26f8ac31acf9f375c8143ae5dadbd7571a20ce13"
+}

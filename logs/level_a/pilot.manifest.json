@@ -1,0 +1,353 @@
+{
+  "status": "complete",
+  "stage": "pilot",
+  "config": {
+    "snapshots": [
+      "snapshots/cifar100_simclr_seed0_ep010.pt",
+      "snapshots/stl10_simclr_seed0_ep010.pt"
+    ],
+    "cases": [
+      {
+        "pool_size": 24,
+        "num_negatives": 4
+      }
+    ],
+    "anchors": 3,
+    "seeds": [
+      0,
+      1
+    ],
+    "instance_seed": 0,
+    "budget": 1000,
+    "cpu_threads": 2,
+    "reference": "enumeration",
+    "max_exact_subsets": 200000,
+    "methods": [
+      "random_k",
+      "topk",
+      "window_topk",
+      "vanilla_bpso",
+      "binary_ga",
+      "simulated_annealing",
+      "bpso_cnpm"
+    ],
+    "bpso": {
+      "swarm_size": 20,
+      "num_iters": 50,
+      "stagnation_q": 5,
+      "lambda_div": 0.5,
+      "lambda_fn": 1.0,
+      "lambda_cur": 1.0
+    }
+  },
+  "git_commit": "04349aa44d45c0778ccfe559313b159468843f05",
+  "source_dirty": true,
+  "source_files": {
+    "cnpm/__init__.py": "efa8d9b9c0f2c1c33e95efa2727897be5bc8d48205f97f51d44e27a70a5d9af3",
+    "cnpm/baselines/__init__.py": "9583b377fc7586c02ea8e58d13dc60a8f6f947ff0510b314fdcf2fd98026a156",
+    "cnpm/baselines/exact_ref.py": "1139a0ec9e26a88e31ed25064ed9f488eb98b2017011bd2e796c08203d0104fc",
+    "cnpm/baselines/optimizers.py": "3089679213abff96880e0f7d7d341e7cc48f5d80518d63cb4f8ac12f6c7cc71f",
+    "cnpm/data/__init__.py": "ddcdc701254ca8be973f9a9b391ea701a78eb97107bb9b71e9ce7a374c93d238",
+    "cnpm/data/loaders.py": "3c50d166d5b8ddba23d982be8113cac400a022148b746d9b06e3c7bb8242cf18",
+    "cnpm/engine/__init__.py": "a0a3d2a1d5cd92a27e73d9079a9d1fb0753998f0c26faaced3b2d5035482192d",
+    "cnpm/engine/bpso_cnpm.py": "31ce1dd55bbeb1b5e1c967587f9724d5eadca3fecc9f6ade469b792afbd078ae",
+    "cnpm/engine/fitness.py": "7813e6bc01a589f3e58dcb39f0acfebff8174443ecfd4864529aea902004b53e",
+    "cnpm/engine/operators.py": "d7f88c19a00cbd9f766dcb7b74ea949913ab22da42f41b8ea8f47bb505e4df71",
+    "cnpm/ssl/__init__.py": "07ed010176da8ebb975ebec07fc9d1ab94adfe05b6f83f74ef9101a19acce84f",
+    "cnpm/ssl/linear_probe.py": "1524452dddbabbe77a3c255015d009e2e74e5c3a07c48b64a6755d5e4065bed5",
+    "cnpm/ssl/losses.py": "d5f14531565e833c4f900bd7c9f5cf35d06078c224630d950f20dcf2585d0007",
+    "cnpm/ssl/simclr.py": "f36c4d8947237130c08ffabe3fb6fc8ff41cfe5f214cc8461efa08df6ee0bfdf",
+    "cnpm/ssl/train.py": "896e47b77b8a3e2139cac27ec6ca1f7e0b3984ad39ad10599b1436669f6ed315",
+    "experiments/__init__.py": "4018b89f668068ea96908969109fb278b395618d5f0c30e5549a2fd14bb86677",
+    "experiments/level_a.py": "7a1ce5797e5daa412c65926d6a871cc55e641919841405e1efe3193162633410",
+    "experiments/level_b.py": "bf5d56d68d2113c9aeff7f59529d6488b9e832cef24e410dc8b202f71f70f699"
+  },
+  "source_sha256": "0209f2c9f081fea0e55852ba33e31047eba396215325fe31f1dee9df529f9222",
+  "python": "3.11.16",
+  "torch": "2.11.0+cpu",
+  "device": "cpu",
+  "dtype": "float64",
+  "cpu_threads": 2,
+  "reference_note": "Enumeration only when requested and feasible; missing references have null gaps.",
+  "budget_note": "Initialization and mutations count. Deterministic heuristics use one evaluation; stochastic searches use the full limit.",
+  "instances": [
+    {
+      "snapshot": "snapshots/cifar100_simclr_seed0_ep010.pt",
+      "snapshot_sha256": "41ec38b59a2647a9d0fdfc06909e2d624d854a70304ff90721304e53bfc43330",
+      "snapshot_git_commit": "22dcf2a",
+      "dataset": "cifar100",
+      "snapshot_epoch": 10,
+      "snapshot_seed": 0,
+      "instance_seed": 0,
+      "anchor_indices": [
+        1044,
+        2591,
+        4111
+      ],
+      "pool_indices": [
+        [
+          169,
+          585,
+          1001,
+          1418,
+          1834,
+          2250,
+          2666,
+          3082,
+          3498,
+          3914,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6411,
+          6827,
+          7243,
+          7659,
+          8075,
+          8491,
+          8907,
+          9323,
+          9739
+        ],
+        [
+          169,
+          585,
+          1001,
+          1417,
+          1833,
+          2249,
+          2666,
+          3082,
+          3498,
+          3914,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6410,
+          6826,
+          7242,
+          7659,
+          8075,
+          8491,
+          8907,
+          9323,
+          9739
+        ],
+        [
+          169,
+          585,
+          1001,
+          1417,
+          1833,
+          2249,
+          2665,
+          3081,
+          3497,
+          3913,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6410,
+          6826,
+          7242,
+          7658,
+          8074,
+          8490,
+          8906,
+          9323,
+          9739
+        ]
+      ],
+      "normalization": "float64 unit normalization",
+      "mask_relaxed": [
+        false,
+        false,
+        false
+      ],
+      "allowed_candidates": [
+        19,
+        21,
+        23
+      ],
+      "config": {
+        "pool_size": 24,
+        "num_negatives": 4,
+        "swarm_size": 20,
+        "num_iters": 50,
+        "w_max": 0.9,
+        "w_min": 0.4,
+        "c1": 2.0,
+        "c2": 2.0,
+        "v_max": 4.0,
+        "stagnation_q": 5,
+        "lambda_div": 0.5,
+        "lambda_fn": 1.0,
+        "lambda_cur": 1.0,
+        "knn_k": 10,
+        "delta": 0.5,
+        "delta_sim": 0.95
+      },
+      "preparation_seconds": 0.07605918899935205,
+      "reference": {
+        "type": "exhaustive",
+        "optimum": [
+          0.31753569862165987,
+          0.31119385970659524,
+          0.23020383654646673
+        ],
+        "subsets": [
+          3876,
+          5985,
+          8855
+        ],
+        "seconds": 0.0796811809996143
+      }
+    },
+    {
+      "snapshot": "snapshots/stl10_simclr_seed0_ep010.pt",
+      "snapshot_sha256": "1f12f6e4f8bec049e74a297ca3fe06eccb58baa976fbeb82f0253303397403f6",
+      "snapshot_git_commit": "22dcf2a",
+      "dataset": "stl10",
+      "snapshot_epoch": 10,
+      "snapshot_seed": 0,
+      "instance_seed": 0,
+      "anchor_indices": [
+        1044,
+        2591,
+        4111
+      ],
+      "pool_indices": [
+        [
+          169,
+          585,
+          1001,
+          1418,
+          1834,
+          2250,
+          2666,
+          3082,
+          3498,
+          3914,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6411,
+          6827,
+          7243,
+          7659,
+          8075,
+          8491,
+          8907,
+          9323,
+          9739
+        ],
+        [
+          169,
+          585,
+          1001,
+          1417,
+          1833,
+          2249,
+          2666,
+          3082,
+          3498,
+          3914,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6410,
+          6826,
+          7242,
+          7659,
+          8075,
+          8491,
+          8907,
+          9323,
+          9739
+        ],
+        [
+          169,
+          585,
+          1001,
+          1417,
+          1833,
+          2249,
+          2665,
+          3081,
+          3497,
+          3913,
+          4330,
+          4746,
+          5162,
+          5578,
+          5994,
+          6410,
+          6826,
+          7242,
+          7658,
+          8074,
+          8490,
+          8906,
+          9323,
+          9739
+        ]
+      ],
+      "normalization": "float64 unit normalization",
+      "mask_relaxed": [
+        false,
+        false,
+        false
+      ],
+      "allowed_candidates": [
+        23,
+        17,
+        22
+      ],
+      "config": {
+        "pool_size": 24,
+        "num_negatives": 4,
+        "swarm_size": 20,
+        "num_iters": 50,
+        "w_max": 0.9,
+        "w_min": 0.4,
+        "c1": 2.0,
+        "c2": 2.0,
+        "v_max": 4.0,
+        "stagnation_q": 5,
+        "lambda_div": 0.5,
+        "lambda_fn": 1.0,
+        "lambda_cur": 1.0,
+        "knn_k": 10,
+        "delta": 0.5,
+        "delta_sim": 0.95
+      },
+      "preparation_seconds": 0.046618534999652184,
+      "reference": {
+        "type": "exhaustive",
+        "optimum": [
+          0.24513678560838642,
+          0.2302604009505017,
+          0.22488467920082486
+        ],
+        "subsets": [
+          8855,
+          2380,
+          7315
+        ],
+        "seconds": 0.09694074500112038
+      }
+    }
+  ],
+  "rows": 84,
+  "elapsed_seconds": 6.831635364000249
+}
