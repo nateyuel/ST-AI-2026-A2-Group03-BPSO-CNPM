@@ -87,7 +87,8 @@ def gather_pool(z: torch.Tensor, pool_idx: torch.LongTensor) -> Tuple[torch.Tens
 
 @torch.no_grad()
 def collision_scores(
-    z: torch.Tensor, pool_idx: torch.LongTensor, knn_k: int
+    z: torch.Tensor, pool_idx: torch.LongTensor, knn_k: int,
+    anchor_idx: torch.LongTensor | None = None,
 ) -> torch.Tensor:
     """Compute shared-nearest-neighbor collision scores inside each local set.
 
@@ -98,16 +99,20 @@ def collision_scores(
         z: l2-normalized embeddings of shape ``(A, d)``.
         pool_idx: Candidate indices of shape ``(A, P)``.
         knn_k: Number of nearest neighbors retained per point.
+        anchor_idx: Optional global anchor indices for a subset of rows.
 
     Returns:
         Tensor of shape ``(A, P)`` with values in ``[0, 1]``, where entry
         ``(a, p)`` is the fraction of the anchor's kNN shared by candidate p.
     """
-    a, p = z.shape[0], pool_idx.shape[1]
+    a, p = pool_idx.shape
     if not 1 <= knn_k <= p:
         raise ValueError(f"knn_k must be in [1, {p}], got {knn_k}.")
 
-    q = torch.cat([z.unsqueeze(1), z[pool_idx]], dim=1)
+    anchors = z if anchor_idx is None else z[anchor_idx]
+    if anchors.shape[0] != a:
+        raise ValueError("Provide one anchor index per candidate pool row.")
+    q = torch.cat([anchors.unsqueeze(1), z[pool_idx]], dim=1)
     gram = torch.matmul(q, q.transpose(1, 2))
 
     diag = torch.arange(p + 1, device=z.device)
