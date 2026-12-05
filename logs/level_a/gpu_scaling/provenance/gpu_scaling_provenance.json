@@ -1,0 +1,51 @@
+{
+  "git_commit": "04349aa44d45c0778ccfe559313b159468843f05",
+  "source_dirty": true,
+  "source_files": {
+    "cnpm/__init__.py": "efa8d9b9c0f2c1c33e95efa2727897be5bc8d48205f97f51d44e27a70a5d9af3",
+    "cnpm/baselines/__init__.py": "9583b377fc7586c02ea8e58d13dc60a8f6f947ff0510b314fdcf2fd98026a156",
+    "cnpm/baselines/ablations.py": "ad17e1514817e5a5081bc6660e9061703b6d638860eca31e5b94f96364a1b202",
+    "cnpm/baselines/exact_ref.py": "0f4d9663ff5b4ca5b86d7076981ad00c9d987bad47bf087275a2e1d5c2937188",
+    "cnpm/baselines/optimizers.py": "f084f882f5125e42856051ec7e9e49a5f4081fac4b10063e7c21ba00638751b4",
+    "cnpm/data/__init__.py": "ddcdc701254ca8be973f9a9b391ea701a78eb97107bb9b71e9ce7a374c93d238",
+    "cnpm/data/loaders.py": "3c50d166d5b8ddba23d982be8113cac400a022148b746d9b06e3c7bb8242cf18",
+    "cnpm/engine/__init__.py": "a0a3d2a1d5cd92a27e73d9079a9d1fb0753998f0c26faaced3b2d5035482192d",
+    "cnpm/engine/bpso_cnpm.py": "1e614c50bd617b66a4dc60141815eb94f293a45cdb052e7e644c86044e130c95",
+    "cnpm/engine/fitness.py": "7813e6bc01a589f3e58dcb39f0acfebff8174443ecfd4864529aea902004b53e",
+    "cnpm/engine/operators.py": "d7f88c19a00cbd9f766dcb7b74ea949913ab22da42f41b8ea8f47bb505e4df71",
+    "cnpm/ssl/__init__.py": "07ed010176da8ebb975ebec07fc9d1ab94adfe05b6f83f74ef9101a19acce84f",
+    "cnpm/ssl/linear_probe.py": "1524452dddbabbe77a3c255015d009e2e74e5c3a07c48b64a6755d5e4065bed5",
+    "cnpm/ssl/losses.py": "d5f14531565e833c4f900bd7c9f5cf35d06078c224630d950f20dcf2585d0007",
+    "cnpm/ssl/simclr.py": "f36c4d8947237130c08ffabe3fb6fc8ff41cfe5f214cc8461efa08df6ee0bfdf",
+    "cnpm/ssl/train.py": "896e47b77b8a3e2139cac27ec6ca1f7e0b3984ad39ad10599b1436669f6ed315",
+    "experiments/__init__.py": "4018b89f668068ea96908969109fb278b395618d5f0c30e5549a2fd14bb86677",
+    "experiments/ablation.py": "9bd6682a415bca74a50b184a725caeb0b923862a2966640aa90fdf0871c3edde",
+    "experiments/level_a.py": "728bdb93e41a1e67cecad8bf5c1a2d0626056ab2df4d7f09b05538eddab30679",
+    "experiments/level_b.py": "bf5d56d68d2113c9aeff7f59529d6488b9e832cef24e410dc8b202f71f70f699",
+    "experiments/run_all_studies.py": "233e822249eaf48146c92e9345304cd5ab1bacd0c62d17c3f6c74b5fe59516d2",
+    "experiments/scaling.py": "5287bf39178eddc4b6db6bd8987e487e7747a2b3bc652a988fc7edea4a455a4e",
+    "experiments/sensitivity.py": "7fc07b6a7f4daeeaa7d580d66cc28fc46b97a9f8600b0c55dc1d580e23899044",
+    "experiments/studies.py": "5728b9cd58c08d86581cd60845538899e7a7e4baeb3ff54e30e0ea2dcead9444",
+    "experiments/summarize_studies.py": "47f4658c63804db0a4ef920bdca22dbbb832acad65d8b449d6125755e7812ac1"
+  },
+  "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20",
+  "input_manifest": {
+    "base_commit": "04349aa44d45c0778ccfe559313b159468843f05",
+    "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20",
+    "files": {
+      "base.bundle": "52d7942e5137cfcb93fa92529a2700237a181cb4f2264b74980887849af07449",
+      "source.tar.gz": "480b8e303f9680fbaf88869defc8b0b19849960e05deff4d96aab1adef662192",
+      "source_archive.json": "3f5a857863a298857df938f56bb7a7752a53b40659fd610f787627e95ae75f46",
+      "snapshots/cifar100_simclr_seed0_ep010.pt": "41ec38b59a2647a9d0fdfc06909e2d624d854a70304ff90721304e53bfc43330",
+      "snapshots/cifar100_simclr_seed0_ep050.pt": "7ddac63e7ab9fa8cb663e1dd0c55c0b4cab67498e56cf3741cb260453ad9349d",
+      "snapshots/cifar100_simclr_seed0_ep100.pt": "25c2ec87a02bbe975249eea712523b05efb89539791f87610882f9d07a8b4e37",
+      "snapshots/stl10_simclr_seed0_ep010.pt": "1f12f6e4f8bec049e74a297ca3fe06eccb58baa976fbeb82f0253303397403f6",
+      "snapshots/stl10_simclr_seed0_ep050.pt": "315f00509c4da1b1f70009412f096cf1c4f1ee6cde83893e3efab16834c93d63"
+    },
+    "note": "Base Git commit plus uncommitted, hash-verified tested source overlay. Preserve this manifest with every run; the base Git hash alone does not identify the new engine."
+  },
+  "source_archive_expanded_by_upload": true,
+  "backup_source_archive_sha256": "c9285306089e0f53baf3e60c2619132c21b1a481b818fb01a3a420b669b95915",
+  "torch_version": "2.11.0+cu130",
+  "gpu_name": "Tesla T4"
+}

@@ -1,0 +1,1 @@
+{"signature":"ed8bf84c80ed61ed32e6cf4dc9e9b8f706fbc6918d0bf3e5d1950902c7f07181","case":{"snapshot":"snapshots/stl10_simclr_seed0_ep050.pt","batch_size":512,"pool_size":512,"num_negatives":32},"status":"complete","rows":30,"mean_runtime_seconds":0.4780694930333235,"peak_process_rss_mb":1159.5546875}
