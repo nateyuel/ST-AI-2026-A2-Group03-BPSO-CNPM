@@ -3,6 +3,9 @@ import itertools
 from pathlib import Path
 
 import pytest
+
+pytest.importorskip("ortools")
+
 import torch
 import yaml
 
