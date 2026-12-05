@@ -1,4 +1,4 @@
-"""Resumable full benchmark, O1–O7 ablations and one-factor sensitivity studies."""
+"""Resumable full benchmark, O1 to O7 ablations and one-factor sensitivity studies."""
 from __future__ import annotations
 
 import argparse

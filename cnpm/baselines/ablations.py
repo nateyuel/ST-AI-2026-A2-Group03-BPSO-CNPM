@@ -1,4 +1,4 @@
-"""Operational definitions of the O1–O7 leave-one-operator-out study."""
+"""Operational definitions of the O1 to O7 leave-one-operator-out study."""
 from dataclasses import replace
 
 import torch

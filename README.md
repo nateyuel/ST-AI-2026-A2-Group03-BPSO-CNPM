@@ -109,7 +109,7 @@ is populated only for exhaustive references; `reference_gap` is separately
 reported for time-limited and best-observed references. Neither a timeout nor
 the best observed value is presented as a proven optimum.
 
-Ablation uses P=128/K=16 with the full method and each O1–O7 removed separately
+Ablation uses P=128/K=16 with the full method and each O1 to O7 removed separately
 (40 cases, 60,000 rows). Exact interventions are recorded in the manifest and
 `cnpm/baselines/ablations.py`. O7 is a bundled intervention: random pools,
 dense pairwise redundancy and serial anchor searches; its effect cannot be
