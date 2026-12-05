@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "run": "cifar100_bpso_cnpm_seed2",
+  "epochs": 100,
+  "archive_sha256": "8655f639b9a0d7f188a1f76a6e5fd6b8e55f129bf582bd41e3681525df8583d5",
+  "log_sha256": "0229bc94d090fdf3ecd8b194c220641af37630577682e1a04759f73a9f4c97e9",
+  "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20",
+  "checkpoint_zip_integrity_verified": 11,
+  "snapshot_zip_integrity_verified": 3,
+  "final_checkpoint_epoch": 100,
+  "final_metrics": {
+    "linear_probe_top1": 49.779998779296875,
+    "linear_probe_top5": 79.48999786376953,
+    "knn_top1": 51.46,
+    "knn_top5": 81.84
+  },
+  "first_loss": 2.645489916434655,
+  "final_loss": 0.7016833290075645
+}

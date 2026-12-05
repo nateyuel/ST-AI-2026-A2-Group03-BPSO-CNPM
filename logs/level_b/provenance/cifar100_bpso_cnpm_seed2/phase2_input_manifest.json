@@ -1,0 +1,15 @@
+{
+  "base_commit": "04349aa44d45c0778ccfe559313b159468843f05",
+  "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20",
+  "files": {
+    "base.bundle": "52d7942e5137cfcb93fa92529a2700237a181cb4f2264b74980887849af07449",
+    "source.tar.gz": "480b8e303f9680fbaf88869defc8b0b19849960e05deff4d96aab1adef662192",
+    "source_archive.json": "3f5a857863a298857df938f56bb7a7752a53b40659fd610f787627e95ae75f46",
+    "snapshots/cifar100_simclr_seed0_ep010.pt": "41ec38b59a2647a9d0fdfc06909e2d624d854a70304ff90721304e53bfc43330",
+    "snapshots/cifar100_simclr_seed0_ep050.pt": "7ddac63e7ab9fa8cb663e1dd0c55c0b4cab67498e56cf3741cb260453ad9349d",
+    "snapshots/cifar100_simclr_seed0_ep100.pt": "25c2ec87a02bbe975249eea712523b05efb89539791f87610882f9d07a8b4e37",
+    "snapshots/stl10_simclr_seed0_ep010.pt": "1f12f6e4f8bec049e74a297ca3fe06eccb58baa976fbeb82f0253303397403f6",
+    "snapshots/stl10_simclr_seed0_ep050.pt": "315f00509c4da1b1f70009412f096cf1c4f1ee6cde83893e3efab16834c93d63"
+  },
+  "note": "Base Git commit plus uncommitted, hash-verified tested source overlay. Preserve this manifest with every run; the base Git hash alone does not identify the new engine."
+}

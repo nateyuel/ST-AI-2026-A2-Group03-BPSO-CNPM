@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "run": "stl10_bpso_cnpm_seed1",
+  "epochs": 50,
+  "archive_sha256": "79f6f3877e4c4d240e51bdd5f0300a2809631e6b8965305507eabae388858805",
+  "log_sha256": "5aaed9b1bf4ca31e85291ae3907f4e17b3aa9976446c941fb3e68c5bc310681a",
+  "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20",
+  "checkpoint_zip_integrity_verified": 6,
+  "snapshot_zip_integrity_verified": 2,
+  "final_checkpoint_epoch": 50,
+  "final_metrics": {
+    "linear_probe_top1": 76.9625015258789,
+    "linear_probe_top5": 99.1500015258789,
+    "knn_top1": 78.25,
+    "knn_top5": 99.125
+  },
+  "first_loss": 2.1194874216870563,
+  "final_loss": 0.6137782794673269
+}

@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "run": "stl10_bpso_cnpm_seed1",
+  "errors": [],
+  "epochs_logged": 50,
+  "source_sha256": "04ea3cdc0b891fa40dd08b886a9ab00c95a74a96f93ea9e882dc4254e34b7b20"
+}
