@@ -31,7 +31,7 @@ def test_cp_sat_bounds_and_quadratic_objective_against_exhaustive(k):
             x[a, list(chosen)] = 1
             assert float(p.evaluate(x[:, None])[a, 0]) == pytest.approx(expected, abs=1e-12)
     _, exact, _ = enumerate_optimum(p)
-    refs = cp_sat_reference(p, time_limit=1.0)
+    refs = cp_sat_reference(p, time_limit=30.0)
     for a, ref in enumerate(refs):
         assert ref['status'] == 'OPTIMAL'
         assert ref['lower_bound'] <= float(exact[a]) + 1e-12

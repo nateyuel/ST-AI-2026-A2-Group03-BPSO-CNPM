@@ -9,7 +9,7 @@ AAU SITE | Selected Topics in AI (`ST-AI-2026`) | Assignment 2, Part 2 (Group 03
 - `cnpm/ssl/`: Level B ResNet-18 SimCLR model, losses, training loop, linear probe, and kNN evaluator (`simclr.py`, `losses.py`, `train.py`, `linear_probe.py`)
 - `cnpm/data/`: CIFAR-100 and STL-10 data loaders and SimCLR augmentations (`loaders.py`)
 - `experiments/`: Experiment CLI entrypoints (`level_a.py`, `level_b.py`, `ablation.py`, `scaling.py`)
-- `analysis/`: Statistical analysis and vector figure generation (`stats.py`, `plots.py`)
+- `analysis/`: Statistical analysis, vector figure generation, and the scripts that generate the paper's numbers and tables (`stats.py`, `plots.py`, `paper_numbers.py`, `paper_tables.py`)
 - `configs/`: YAML experiment configurations
 - `tests/`: Unit and integration tests
 
@@ -179,9 +179,14 @@ Generate all statistical summary tables (`results/*.csv`), vector figures (`figu
 ```bash
 python -m analysis.stats --level-a-dir logs/level_a/full_20261204 --gpu-scaling-dir logs/level_a/gpu_scaling --level-b-dir logs/level_b --out-dir results
 python -m analysis.plots --level-a-dir logs/level_a/full_20261204 --gpu-scaling-dir logs/level_a/gpu_scaling --level-b-dir logs/level_b --out-dir figures
-python make_paper_tables.py
+python -m analysis.paper_numbers
+python -m analysis.paper_tables
 ```
 
 * **`analysis.stats` outputs:** `results/level_a_benchmark.csv` (Table 2, RQ1), `results/level_b_summary.csv` (Table 3, RQ2), `results/level_a_ablation.csv` (Table 4, RQ3), `results/level_a_gpu_scaling.csv`, `results/level_a_cpu_scaling.csv`, and `results/level_a_sensitivity.csv` (Table 5, RQ4).
 * **`analysis.plots` outputs:** `figures/f2_convergence.svg` (Figure F2), `figures/f3_fitness_boxplots.svg` (Figure F3), `figures/f4_level_b_curves.svg` (Figure F4), and `figures/f5_gpu_scaling.svg` (Figure F5), plus matching `.pdf` files.
-* **`make_paper_tables.py` outputs:** `results/paper_tables_readable.md` and `results/paper_tables_latex.tex` (Tables 2–5).
+* **`analysis.paper_numbers` output:** `results/paper/00_numbers.tex`, the LaTeX macros for every result number quoted in the paper (means over finished seeds, differences of the printed values, Level A win counts and gaps, GPU cost, sensitivity values).
+* **`analysis.paper_tables` output:** `results/paper/08_results_tables.tex`, the paper's result tables generated directly from `results/*.csv` and the Level B logs.
+* `results/paper_tables_readable.md` and `results/paper_tables_latex.tex` are earlier draft tables kept for reference; the paper uses the files in `results/paper/`.
+
+Both paper scripts use only the Python standard library and accept an optional output path, for example `python -m analysis.paper_numbers path/to/00_numbers.tex`.
