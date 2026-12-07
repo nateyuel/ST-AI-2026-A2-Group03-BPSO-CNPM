@@ -171,3 +171,17 @@ python -m experiments.level_b --config configs/level_b_stl10.yaml --method <METH
 - **Checkpoints:** Saved to `checkpoints/<dataset>_<method>_seed<seed>/` with full RNG state restoration via `--auto-resume`.
 
 For distributed Kaggle execution across all four team accounts, see [KAGGLE_RUNBOOK.md](KAGGLE_RUNBOOK.md).
+
+### Reproducing Paper Tables and Vector Figures
+
+Generate all statistical summary tables (`results/*.csv`), vector figures (`figures/*.svg`, `.pdf`), and formatted Markdown/LaTeX paper tables from the committed Level A, GPU scaling, and Level B logs:
+
+```bash
+python -m analysis.stats --level-a-dir logs/level_a/full_20261204 --gpu-scaling-dir logs/level_a/gpu_scaling --level-b-dir logs/level_b --out-dir results
+python -m analysis.plots --level-a-dir logs/level_a/full_20261204 --gpu-scaling-dir logs/level_a/gpu_scaling --level-b-dir logs/level_b --out-dir figures
+python make_paper_tables.py
+```
+
+* **`analysis.stats` outputs:** `results/level_a_benchmark.csv` (Table 2, RQ1), `results/level_b_summary.csv` (Table 3, RQ2), `results/level_a_ablation.csv` (Table 4, RQ3), `results/level_a_gpu_scaling.csv`, `results/level_a_cpu_scaling.csv`, and `results/level_a_sensitivity.csv` (Table 5, RQ4).
+* **`analysis.plots` outputs:** `figures/f2_convergence.svg` (Figure F2), `figures/f3_fitness_boxplots.svg` (Figure F3), `figures/f4_level_b_curves.svg` (Figure F4), and `figures/f5_gpu_scaling.svg` (Figure F5), plus matching `.pdf` files.
+* **`make_paper_tables.py` outputs:** `results/paper_tables_readable.md` and `results/paper_tables_latex.tex` (Tables 2–5).
