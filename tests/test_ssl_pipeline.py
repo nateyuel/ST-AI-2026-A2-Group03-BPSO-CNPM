@@ -72,10 +72,10 @@ def test_all_losses_backward_and_metrics() -> None:
     torch.manual_seed(42)
     labels = torch.randint(0, 10, (16,))
 
-    for method in ("simclr", "random_k", "topk", "dcl", "hcl", "bpso_cnpm"):
+    for method in ("simclr", "random_k", "topk", "dcl", "hcl", "bpso_cnpm", "bpso_cnpm_no_fn", "bpso_cnpm_no_repair"):
         z1 = torch.nn.functional.normalize(torch.randn(16, 128), dim=-1).requires_grad_(True)
         z2 = torch.nn.functional.normalize(torch.randn(16, 128), dim=-1).requires_grad_(True)
-        selector = _mock_bpso_selector if method == "bpso_cnpm" else None
+        selector = _mock_bpso_selector if method.startswith("bpso_cnpm") else None
 
         criterion = ContrastiveLoss(
             method=method,
@@ -167,8 +167,8 @@ def test_checkpoint_save_and_resume_equivalence(tmp_path: Path) -> None:
 
 
 def test_transforms_splits_and_configs() -> None:
-    # Verify CIFAR-100 (32x32) and STL-10 (96->64) transforms
-    for name, src_size, expected_size in (("cifar100", 32, 32), ("stl10", 96, 64)):
+    # Verify CIFAR (32x32) and STL-10 (96->64) transforms
+    for name, src_size, expected_size in (("cifar10", 32, 32), ("cifar100", 32, 32), ("stl10", 96, 64)):
         spec = DATASET_SPECS[name]
         img = Image.fromarray(
             np.random.randint(0, 255, (src_size, src_size, 3), dtype=np.uint8)
@@ -188,5 +188,8 @@ def test_transforms_splits_and_configs() -> None:
     # Verify YAML configs load cleanly
     c100 = load_config("configs/level_b_cifar100.yaml")
     stl = load_config("configs/level_b_stl10.yaml")
+    c10 = load_config("configs/level_b_cifar10.yaml")
+    assert c10["dataset"] == "cifar10" and c10["epochs"] == 100 and c10["tau_plus"] == 0.10
+    assert DATASET_SPECS["cifar10"].num_classes == 10
     assert c100["dataset"] == "cifar100" and c100["epochs"] == 100
     assert stl["dataset"] == "stl10" and stl["epochs"] == 50

@@ -187,3 +187,45 @@ def test_invalid_config_fails_clearly(change):
     z, cfg = _small_problem()
     with pytest.raises(ValueError):
         select_negatives(z, 1, 10, replace(cfg, **change))
+
+
+@pytest.mark.parametrize("method", ["bpso_cnpm_no_fn", "bpso_cnpm_no_repair"])
+def test_ablation_variants_select_valid_negatives_and_train(method):
+    from cnpm.ssl.losses import BPSO_VARIANTS, ContrastiveLoss
+
+    z, cfg = _small_problem()
+    two_b, b = z.shape[0], z.shape[0] // 2
+    torch.manual_seed(3)
+    selected, _ = select_negatives(z, 1, 10, cfg, **BPSO_VARIANTS[method])
+    assert selected.shape == (two_b, cfg.num_negatives)
+    for i, row in enumerate(selected.tolist()):
+        assert len(set(row)) == cfg.num_negatives
+        assert i not in row and (i + b) % two_b not in row
+
+    z = z.clone().requires_grad_()
+    loss, stats = ContrastiveLoss(method, num_negatives=cfg.num_negatives, bpso_cfg=cfg)(
+        z[:b], z[b:], epoch=1, total_epochs=10)
+    loss.backward()
+    assert math.isfinite(loss.item()) and z.grad.abs().sum() > 0
+    assert ('mask_relaxed_anchor_fraction' in stats) == (method != "bpso_cnpm_no_fn")
+
+
+@pytest.mark.parametrize("flags", [{}, {"fn_aware": False}, {"repair_enabled": False}])
+def test_ablation_flags_reach_the_search(monkeypatch, flags):
+    import cnpm.engine.bpso_cnpm as engine
+
+    seen = {}
+    original = engine.search_pool
+    def spy(similarities, candidates, collisions, distances, mask, cfg, generator, **kw):
+        seen.update(mask_empty=not bool(mask.any()), lambda_fn=cfg.lambda_fn, repair=kw.get("repair_enabled", True))
+        return original(similarities, candidates, collisions, distances, mask, cfg, generator, **kw)
+    monkeypatch.setattr(engine, "search_pool", spy)
+
+    z, cfg = _small_problem()
+    z = torch.cat([z[:4], z[:4] + 1e-3, z[8:12], z[8:12] + 1e-3])
+    z = torch.nn.functional.normalize(z, dim=-1)
+    engine.select_negatives(z, 1, 10, cfg, **flags)
+    fn_aware = flags.get("fn_aware", True)
+    assert seen["mask_empty"] == (not fn_aware)
+    assert seen["lambda_fn"] == (cfg.lambda_fn if fn_aware else 0.0)
+    assert seen["repair"] == flags.get("repair_enabled", True)
