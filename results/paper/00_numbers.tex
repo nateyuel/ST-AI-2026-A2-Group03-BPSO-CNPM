@@ -175,3 +175,11 @@
 \newcommand{\sensStlLambdaFnTwoFNRPct}{12.27}% results/level_a_sensitivity.csv, stl10 epoch 50, lambda_fn=2, false-negative rate in percent
 \newcommand{\sensStlDefaultHard}{0.190}% results/level_a_sensitivity.csv, stl10 epoch 50, default setting, mean similarity of selected negatives
 \newcommand{\sensStlPercentileHard}{0.043}% results/level_a_sensitivity.csv, stl10 epoch 50, percentile window, mean similarity of selected negatives
+\newcommand{\selBatchesCifar}{195}% cifar100: 50000 training images // B=256, drop_last=True
+\newcommand{\selMsCifar}{63.5}% logs/level_a/gpu_scaling, cifar100, B=256, P=128, K=32, ms per selector call
+\newcommand{\selOverheadCifar}{12.4}% selector ms per call x batches per epoch, cifar100, seconds
+\newcommand{\selOverheadPctCifar}{24}% selector seconds per epoch as a percentage of the mean SimCLR seconds per epoch, cifar100
+\newcommand{\selBatchesStl}{410}% stl10: 105000 training images // B=256, drop_last=True
+\newcommand{\selMsStl}{64.0}% logs/level_a/gpu_scaling, stl10, B=256, P=128, K=32, ms per selector call
+\newcommand{\selOverheadStl}{26.3}% selector ms per call x batches per epoch, stl10, seconds
+\newcommand{\selOverheadPctStl}{8}% selector seconds per epoch as a percentage of the mean SimCLR seconds per epoch, stl10
