@@ -208,7 +208,7 @@ def train_level_b(
     spec = DATASET_SPECS[dataset]
     data_dir = config.get("data_dir", "./data")
     batch_size = int(config.get("batch_size", 256))
-    epochs = int(config.get("epochs", 100 if dataset == "cifar100" else 50))
+    epochs = int(config.get("epochs", 100 if dataset.startswith("cifar") else 50))
     warmup_epochs = int(config.get("warmup_epochs", 10))
     num_workers = int(config.get("num_workers", 2))
     val_split = bool(config.get("val_split", False))

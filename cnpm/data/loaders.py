@@ -1,4 +1,4 @@
-"""Data loaders and augmentation pipelines for CIFAR-100 and STL-10."""
+"""Data loaders and augmentation pipelines for CIFAR-10, CIFAR-100 and STL-10."""
 
 from __future__ import annotations
 
@@ -23,6 +23,15 @@ class DatasetSpec:
 
 
 DATASET_SPECS = {
+    "cifar10": DatasetSpec(
+        name="cifar10",
+        image_size=32,
+        num_classes=10,
+        mean=(0.4914, 0.4822, 0.4465),
+        std=(0.2470, 0.2435, 0.2616),
+        use_blur=False,
+        class_prior=0.10,
+    ),
     "cifar100": DatasetSpec(
         name="cifar100",
         image_size=32,
@@ -42,6 +51,8 @@ DATASET_SPECS = {
         class_prior=0.10,
     ),
 }
+
+CIFAR_CLASSES = {"cifar10": datasets.CIFAR10, "cifar100": datasets.CIFAR100}
 
 
 class TwoCropsTransform:
@@ -144,8 +155,8 @@ def get_ssl_loader(
     spec = DATASET_SPECS[key]
     transform = build_simclr_transform(spec)
 
-    if key == "cifar100":
-        ds = datasets.CIFAR100(root=data_dir, train=True, download=True, transform=transform)
+    if key in CIFAR_CLASSES:
+        ds = CIFAR_CLASSES[key](root=data_dir, train=True, download=True, transform=transform)
         if val_split:
             train_idx, _ = _stratified_split_indices(
                 np.asarray(ds.targets), val_fraction=val_fraction, split_seed=split_seed
@@ -187,9 +198,9 @@ def get_probe_loaders(
     train_aug_tf = build_probe_train_transform(spec)
     eval_tf = build_eval_transform(spec)
 
-    if key == "cifar100":
-        aug_ds = datasets.CIFAR100(root=data_dir, train=True, download=True, transform=train_aug_tf)
-        clean_ds = datasets.CIFAR100(root=data_dir, train=True, download=True, transform=eval_tf)
+    if key in CIFAR_CLASSES:
+        aug_ds = CIFAR_CLASSES[key](root=data_dir, train=True, download=True, transform=train_aug_tf)
+        clean_ds = CIFAR_CLASSES[key](root=data_dir, train=True, download=True, transform=eval_tf)
         if val_split:
             train_idx, val_idx = _stratified_split_indices(
                 np.asarray(clean_ds.targets), val_fraction=val_fraction, split_seed=split_seed
@@ -200,7 +211,7 @@ def get_probe_loaders(
         else:
             aug_train_ds = aug_ds
             frozen_train_ds = clean_ds
-            eval_ds = datasets.CIFAR100(root=data_dir, train=False, download=True, transform=eval_tf)
+            eval_ds = CIFAR_CLASSES[key](root=data_dir, train=False, download=True, transform=eval_tf)
     else:
         aug_train_ds = datasets.STL10(root=data_dir, split="train", download=True, transform=train_aug_tf)
         frozen_train_ds = datasets.STL10(root=data_dir, split="train", download=True, transform=eval_tf)
@@ -242,8 +253,8 @@ def get_labeled_ssl_loader(
     spec = DATASET_SPECS[key]
     transform = build_simclr_transform(spec)
 
-    if key == "cifar100":
-        ds = datasets.CIFAR100(root=data_dir, train=True, download=True, transform=transform)
+    if key in CIFAR_CLASSES:
+        ds = CIFAR_CLASSES[key](root=data_dir, train=True, download=True, transform=transform)
     else:
         # Use labeled 'train' split (5,000 images) so test split remains untouched
         # and Level A receives real class labels for false-negative rate measurement.
