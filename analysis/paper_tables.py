@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate the result tables for Sections 5 and 6 from the CSV and log files.
 
-Run from the Assignment 2 working folder:
+Run from the repository root:
 
-    python3 -I analysis/paper_tables.py
+    python -m analysis.paper_tables [output.tex]
 
-The output is Overleaf_Group03_Project/sections/08_results_tables.tex.
+The default output is results/paper/08_results_tables.tex.
 Standard library only.
 """
 
@@ -147,6 +147,10 @@ for path in sorted(glob.glob(str(REPO / "logs/level_b/*.jsonl"))):
             "knn1": float(last["knn_top1"]),
             "fnr": 100.0 * float(last["fnr_selected"]),
             "vram": max(float(r["peak_vram_mb"]) for r in rows),
+            "sec": mean([float(r["sec_per_epoch"]) for r in rows]),
+            "seed": int(last["seed"]),
+            "knn1_raw": float(last["knn_top1"]),
+            "fnr_raw": float(last["fnr_selected"]),
             "negatives": (
                 int(last["config"]["num_negatives"])
                 if last["method"] in ("bpso_cnpm", "random_k", "topk")
@@ -163,13 +167,13 @@ for dataset in ("cifar100", "stl10"):
             (
                 DATASET_LABEL[dataset],
                 METHOD_LABEL[method],
-                str(len(runs)),
                 str(runs[0]["negatives"]),
                 pm([r["lp1"] for r in runs], 2),
                 pm([r["lp5"] for r in runs], 2),
                 pm([r["knn1"] for r in runs], 2),
                 pm([r["fnr"] for r in runs], 2),
                 pm([r["vram"] for r in runs], 1),
+                pm([r["sec"] for r in runs], 1),
             )
         )
 
@@ -297,11 +301,13 @@ lines += [
     "LP@1 and LP@5 are linear-probe top-1 and top-5 accuracy; kNN@1 uses $k=200$. "
     "FNR is the selected false-negative rate in percent. "
     "VRAM is the maximum peak allocated GPU memory over epochs, in MiB. "
+    "s/ep is the wall-clock training time per epoch in seconds, averaged over epochs and then over seeds; "
+    "runs were sometimes paired on two GPUs, so s/ep is confounded and is not a clean cost comparison (see Section~\\ref{subsec:rq4}). "
     "The 510-negative rows are full-batch baselines.}",
     "\\label{tab:rq2_levelb}",
     "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrrrrrr@{}}",
     "\\toprule",
-    "Dataset & Method & $n$ & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM \\\\",
+    "Dataset & Method & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM & s/ep \\\\",
     "\\midrule",
 ]
 for i, row in enumerate(rq2_rows):
@@ -414,18 +420,216 @@ for _ci, (_ds, _ep, _lab) in enumerate(_DETAIL_CASES):
             f"{float(_r['common_obj_best']):.4f}", f"{100 * float(_gap):.2f}", _p, _a]) + " \\\\")
 lines += ["\\bottomrule", "\\end{tabular*}", "\\end{table}", ""]
 
+# ---------------------------------------------------------------- Level A Win/Tie/Loss table
+_WTL_METHODS = [("simulated_annealing", "Simulated annealing"), ("binary_ga", "Binary GA"),
+                ("vanilla_bpso", "Vanilla BPSO"), ("window_topk", "Window Top-K"),
+                ("topk", "Top-K"), ("random_k", "Random-K")]
+def _wtl_sign(p_raw: str, a12: float) -> str:
+    if p_raw and float(p_raw) < 0.05:
+        if a12 > 0.5:
+            return "+"
+        if a12 < 0.5:
+            return "-"
+    return "="
+def _wtl_cell(signs: list[str]) -> str:
+    return f"{signs.count('+')}/{signs.count('=')}/{signs.count('-')}"
+wtl_a_rows = []
+_wtl_a_total = {"+": 0, "=": 0, "-": 0}
+for _m, _name in _WTL_METHODS:
+    cells = []
+    all_signs = []
+    for _k in ("4", "16", "32"):
+        signs = [_wtl_sign(r["wilcoxon_p_holm"], float(r["a12_bpso_vs_baseline"]))
+                 for r in bench if r["method"] == _m and r["num_negatives"] == _k]
+        cells.append(_wtl_cell(signs))
+        all_signs += signs
+    assert len(all_signs) == 40, (_m, len(all_signs))
+    for _sg in all_signs:
+        _wtl_a_total[_sg] += 1
+    wtl_a_rows.append((_name, *cells, _wtl_cell(all_signs)))
+
+# ---------------------------------------------------------------- Level B paired Wilcoxon table
+def exact_wilcoxon(diffs: list[float]) -> float:
+    """Exact two-sided Wilcoxon signed-rank p (mid-ranks for ties)."""
+    import itertools
+    d = [x for x in diffs if x != 0]
+    n = len(d)
+    if n == 0:
+        return 1.0
+    order = sorted(range(n), key=lambda i: abs(d[i]))
+    ranks = [0.0] * n
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and abs(d[order[j + 1]]) == abs(d[order[i]]):
+            j += 1
+        for q in range(i, j + 1):
+            ranks[order[q]] = (i + j) / 2 + 1
+        i = j + 1
+    total = sum(ranks)
+    w_plus = sum(r for r, x in zip(ranks, d) if x > 0)
+    stat = min(w_plus, total - w_plus)
+    count = 0
+    for signs in itertools.product((0, 1), repeat=n):
+        w = sum(r for r, sg in zip(ranks, signs) if sg)
+        if min(w, total - w) <= stat + 1e-12:
+            count += 1
+    return count / 2 ** n
+
+def holm(ps: list[float]) -> list[float]:
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    adj = [0.0] * len(ps)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+        adj[i] = running
+    return adj
+
+_B_BASELINES = ["random_k", "topk", "simclr", "dcl", "hcl"]
+_B_METRICS = [("lp1", 1), ("lp5", 1), ("knn1_raw", 1), ("fnr_raw", -1)]
+wtl_b = {}
+wtl_b_holm_min = {}
+for _metric, _dir in _B_METRICS:
+    ps = []
+    for _m in _B_BASELINES:
+        diffs = []
+        for _ds in ("cifar100", "stl10"):
+            ours = {r["seed"]: r for r in level_b_runs[(_ds, "bpso_cnpm")]}
+            base = {r["seed"]: r for r in level_b_runs[(_ds, _m)]}
+            assert sorted(ours) == sorted(base) == [0, 1, 2], (_ds, _m)
+            diffs += [_dir * (ours[sd][_metric] - base[sd][_metric]) for sd in (0, 1, 2)]
+        p = exact_wilcoxon(diffs)
+        better = sum(x > 0 for x in diffs)
+        med = statistics.median(diffs)
+        sign = "+" if p < 0.05 and med > 0 else "-" if p < 0.05 and med < 0 else "="
+        wtl_b[(_m, _metric)] = (sign, p, better)
+        ps.append(p)
+    wtl_b_holm_min[_metric] = min(holm(ps))
+wtl_b_rows = []
+for _m in _B_BASELINES:
+    row = [METHOD_LABEL[_m]]
+    for _metric, _ in _B_METRICS:
+        sign, p, better = wtl_b[(_m, _metric)]
+        row.append(f"{'$-$' if sign == '-' else sign} ({num(p, 3)}; {better}/6)")
+    wtl_b_rows.append(row)
+_wtl_b_counts = ["+/=/$-$"]
+for _metric, _ in _B_METRICS:
+    signs = [wtl_b[(_m, _metric)][0] for _m in _B_BASELINES]
+    _wtl_b_counts.append(_wtl_cell(signs))
+_holm_floor = min(wtl_b_holm_min.values())
+
+# ---------------------------------------------------------------- four-row core ablation
+_rand = {ds: [r for r in bench if r["dataset"] == ds and r["setting"] == "p128_k16"
+              and r["method"] == "random_k"] for ds in ("cifar100", "stl10")}
+def _core_cells(rows, p_col, a_col, ref=False):
+    objv = mean([float(r["common_obj_mean"]) for r in rows])
+    fnr = mean([100 * float(r["fnr_selected_mean"]) for r in rows])
+    hard = mean([float(r["mean_hardness_mean"]) for r in rows])
+    if ref:
+        return [num(objv, 4), num(fnr, 2), num(hard, 3), "ref.", "ref."]
+    return [num(objv, 4), num(fnr, 2), num(hard, 3),
+            pval(max(float(r[p_col]) for r in rows)),
+            num(statistics.median(float(r[a_col]) for r in rows), 3)]
+core_rows = []
+for _label, _src in [("(a) Random search (Random-K)", "rand"),
+                     ("(b) No FN penalty (O2)", "without_o2"),
+                     ("(c) No exact $K$ repair (O1)", "without_o1"),
+                     ("(d) Full BPSO-CNPM", "full")]:
+    for _ds in ("cifar100", "stl10"):
+        assert len(_rand[_ds]) == len(ablation_by[(_ds, "full")])
+    if _src == "rand":
+        cells = _core_cells(_rand["cifar100"], "wilcoxon_p_holm", "a12_bpso_vs_baseline") + \
+                _core_cells(_rand["stl10"], "wilcoxon_p_holm", "a12_bpso_vs_baseline")
+    else:
+        cells = _core_cells(ablation_by[("cifar100", _src)], "wilcoxon_p_holm", "a12_full_vs_variant", _src == "full") + \
+                _core_cells(ablation_by[("stl10", _src)], "wilcoxon_p_holm", "a12_full_vs_variant", _src == "full")
+    core_rows.append([_label] + cells)
+
+lines += [
+    "\\begin{table}[t]",
+    "\\centering",
+    "\\footnotesize",
+    "\\setlength{\\tabcolsep}{4pt}",
+    "\\caption{Level A Win/Tie/Loss (+/=/$-$) of BPSO-CNPM against each baseline over the 40 cases "
+    "(five snapshots from the two datasets times eight $(P,K)$ settings), each with 30 paired seeds. "
+    "A case is a win when the Holm-corrected paired Wilcoxon signed-rank test gives $p<0.05$ and $A_{12}>0.5$, "
+    "a loss when $p<0.05$ and $A_{12}<0.5$, and a tie otherwise. "
+    "The $K$ columns split the 40 cases by subset size (15, 15, and 10 cases).}",
+    "\\label{tab:wtl_levela}",
+    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrr@{}}",
+    "\\toprule",
+    "BPSO-CNPM vs. & $K=4$ & $K=16$ & $K=32$ & All 40 cases \\\\",
+    "\\midrule",
+]
+for row in wtl_a_rows:
+    lines.append(" & ".join(row).replace("/", "/") + " \\\\")
+lines += [
+    "\\midrule",
+    f"Total & & & & {_wtl_a_total['+']}/{_wtl_a_total['=']}/{_wtl_a_total['-']} \\\\",
+    "\\bottomrule",
+    "\\end{tabular*}",
+    "\\end{table}",
+    "",
+    "\\begin{table}[t]",
+    "\\centering",
+    "\\footnotesize",
+    "\\setlength{\\tabcolsep}{3pt}",
+    "\\caption{Level B Win/Tie/Loss of BPSO-CNPM against each baseline. Each test pairs the six runs that share a dataset and a seed "
+    "(two datasets times seeds 0, 1, and 2) and uses the exact two-sided Wilcoxon signed-rank test. "
+    "Each cell gives the outcome at $p<0.05$, the exact $p$, and the number of the six pairs in which BPSO-CNPM is better. "
+    "FNR counts lower as better. With six pairs the smallest attainable $p$ is 0.031. "
+    f"After Holm correction over the five baselines, the smallest adjusted $p$ is {num(_holm_floor, 3)}, so no Level B difference is significant after correction.}}",
+    "\\label{tab:wtl_levelb}",
+    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrr@{}}",
+    "\\toprule",
+    "BPSO-CNPM vs. & LP@1 & LP@5 & kNN@1 & FNR \\\\",
+    "\\midrule",
+]
+for row in wtl_b_rows:
+    lines.append(" & ".join(row) + " \\\\")
+lines += [
+    "\\midrule",
+    " & ".join(_wtl_b_counts) + " \\\\",
+    "\\bottomrule",
+    "\\end{tabular*}",
+    "\\end{table}",
+    "",
+    "\\begin{table}[t]",
+    "\\centering",
+    "\\footnotesize",
+    "\\setlength{\\tabcolsep}{2.5pt}",
+    "\\caption{Core component ablation on frozen embeddings at $P=128$ and $K=16$, 30 paired seeds, averaged over the snapshots of each dataset. "
+    "Row (a) is the Random-K baseline of Table~\\ref{tab:rq1_detail}: under the same budget of 1,000 evaluations it draws uniformly random $K$-subsets of the masked pool and keeps the best, so it uses the hard mask but no guided search. "
+    "Standard SimCLR has no selection step, so unguided random search is its closest counterpart on frozen embeddings; SimCLR itself is compared in training in Table~\\ref{tab:rq2_levelb}. "
+    "Rows (b) and (c) remove one operator from the full method: (b) the false-negative (FN) mask and penalty, and (c) the exact $K$ repair, which is replaced by Bernoulli updates with a cardinality penalty. Obj. is the common objective (lower is better), FNR is the selected false-negative rate in percent, "
+    "and Hard. is the mean similarity of the selected negatives. $p_{\\mathrm{Holm}}$ is the largest Holm-corrected paired Wilcoxon $p$ across snapshots, with the correction families of Tables~\\ref{tab:rq1_detail} and~\\ref{tab:rq3_ablation}, "
+    "and $A_{12}$ is the median probability that the full method is better.}",
+    "\\label{tab:ablation_core}",
+    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrrr@{}}",
+    "\\toprule",
+    " & \\multicolumn{5}{c}{CIFAR-100} & \\multicolumn{5}{c}{STL-10} \\\\",
+    "\\cmidrule(lr){2-6}\\cmidrule(l){7-11}",
+    "Variant & Obj. & FNR & Hard. & $p_{\\mathrm{Holm}}$ & $A_{12}$ & Obj. & FNR & Hard. & $p_{\\mathrm{Holm}}$ & $A_{12}$ \\\\",
+    "\\midrule",
+]
+for row in core_rows:
+    lines.append(" & ".join(row) + " \\\\")
+lines += ["\\bottomrule", "\\end{tabular*}", "\\end{table}", ""]
+
 # Wrap each table in a command so the results text can place it next to the
 # subsection that discusses it, instead of all tables floating at the start.
 import re as _re
 _text = "\n".join(lines) + "\n"
 _names = {"tab:rq1_summary": "resultsTableRQOne", "tab:rq2_levelb": "resultsTableRQTwo",
           "tab:rq3_ablation": "resultsTableRQThree", "tab:rq4_scaling": "resultsTableRQFourScaling",
-          "tab:rq4_sensitivity": "resultsTableRQFourSensitivity", "tab:rq1_detail": "resultsTableRQOneDetail"}
+          "tab:rq4_sensitivity": "resultsTableRQFourSensitivity", "tab:rq1_detail": "resultsTableRQOneDetail",
+          "tab:wtl_levela": "resultsTableWTLLevelA", "tab:wtl_levelb": "resultsTableWTLLevelB",
+          "tab:ablation_core": "resultsTableAblationCore"}
 def _wrap(m):
     block = m.group(0)
     label = _re.search(r"\\label\{(tab:[a-z0-9_]+)\}", block).group(1)
     return "\\newcommand{\\%s}{%%\n%s}" % (_names[label], block)
 _wrapped = _re.sub(r"\\begin\{table\}.*?\\end\{table\}", _wrap, _text, flags=_re.S)
-assert _wrapped.count("\\newcommand") == 6, "expected six wrapped tables"
+assert _wrapped.count("\\newcommand") == 9, "expected nine wrapped tables"
 OUT.write_text(_wrapped, encoding="utf-8")
-print(f"wrote 6 tables to {OUT}")
+print(f"wrote 9 tables to {OUT}")
