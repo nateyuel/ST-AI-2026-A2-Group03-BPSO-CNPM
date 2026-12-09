@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import math
 from typing import Callable, Dict, Optional, Tuple
 
@@ -16,7 +17,12 @@ SelectorFn = Callable[
     Tuple[torch.Tensor, Dict[str, float]],
 ]
 
-SUPPORTED_METHODS = ("simclr", "random_k", "topk", "dcl", "hcl", "bpso_cnpm")
+BPSO_VARIANTS = {
+    "bpso_cnpm": {},
+    "bpso_cnpm_no_fn": {"fn_aware": False},
+    "bpso_cnpm_no_repair": {"repair_enabled": False},
+}
+SUPPORTED_METHODS = ("simclr", "random_k", "topk", "dcl", "hcl", *BPSO_VARIANTS)
 
 
 def _build_candidate_indices(two_b: int, device: torch.device) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -72,6 +78,8 @@ class ContrastiveLoss(nn.Module):
         self.tau_plus = float(tau_plus)
         self.hcl_beta = float(hcl_beta)
         self.bpso_cfg = bpso_cfg or BPSOConfig(num_negatives=self.num_negatives)
+        if bpso_selector is None and self.method in BPSO_VARIANTS:
+            bpso_selector = functools.partial(default_bpso_selector, **BPSO_VARIANTS[self.method])
         self.bpso_selector = bpso_selector or default_bpso_selector
 
     def forward(

@@ -7,7 +7,7 @@ BPSO-CNPM optimizer engine and the Level B SSL training loss in
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from typing import Dict, Tuple
 
@@ -48,6 +48,9 @@ def select_negatives(
     epoch: int,
     total_epochs: int,
     cfg: BPSOConfig,
+    *,
+    fn_aware: bool = True,
+    repair_enabled: bool = True,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
     """Select K negative indices per anchor from detached batch embeddings.
 
@@ -56,6 +59,8 @@ def select_negatives(
         epoch: Current 1-based training epoch.
         total_epochs: Total pre-training epochs for curriculum scheduling.
         cfg: BPSOConfig hyperparameters.
+        fn_aware: If False, drop the hard mask and the collision term (O2 ablation).
+        repair_enabled: If False, use Bernoulli updates with a cardinality penalty (O1 ablation).
 
     Returns:
         selected_idx: LongTensor of shape (2B, K) with indices in [0, 2B),
@@ -100,23 +105,31 @@ def select_negatives(
         pool = build_strided_pools(a, cfg.pool_size, generator, z.device)
         similarities, candidates = gather_pool(z, pool)
         collisions = collision_scores(z, pool, cfg.knn_k)
-        mask = hard_mask(similarities, collisions, cfg.delta, cfg.delta_sim, cfg.num_negatives)
+        if fn_aware:
+            mask = hard_mask(similarities, collisions, cfg.delta, cfg.delta_sim, cfg.num_negatives)
+        else:
+            cfg = replace(cfg, lambda_fn=0.0)
+            mask = torch.zeros_like(similarities, dtype=torch.bool)
         low, high = curriculum_window(epoch, total_epochs)
         distances = window_distance(similarities, low, high)
 
         best, final_values, terms, _ = search_pool(
             similarities, candidates, collisions, distances, mask, cfg, generator,
+            repair_enabled=repair_enabled,
         )
+        if not repair_enabled:
+            best = repair(best.unsqueeze(1), mask, cfg.num_negatives, generator).squeeze(1)
         selected_positions = best.topk(cfg.num_negatives, dim=1).indices
         selected = pool.gather(1, selected_positions)
-        original_mask = (collisions > cfg.delta) | (similarities > cfg.delta_sim)
         stats = {
             "mean_fitness": float(final_values.mean().item()),
             "mean_collision": terms["C"],
             "mean_redundancy": terms["R"],
             "mean_curriculum_distance": terms["W"],
-            "mask_relaxed_anchor_fraction": float((original_mask & ~mask).any(dim=1).float().mean().item()),
         }
+        if fn_aware:
+            original_mask = (collisions > cfg.delta) | (similarities > cfg.delta_sim)
+            stats["mask_relaxed_anchor_fraction"] = float((original_mask & ~mask).any(dim=1).float().mean().item())
         return selected, stats
 
 
