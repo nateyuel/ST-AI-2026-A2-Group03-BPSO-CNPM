@@ -68,6 +68,7 @@ class ContrastiveLoss(nn.Module):
         hcl_beta: float = 1.0,
         bpso_cfg: Optional[BPSOConfig] = None,
         bpso_selector: Optional[SelectorFn] = None,
+        neg_weight: float = 1.0,
     ) -> None:
         super().__init__()
         self.method = method.lower()
@@ -77,6 +78,9 @@ class ContrastiveLoss(nn.Module):
         self.num_negatives = int(num_negatives)
         self.tau_plus = float(tau_plus)
         self.hcl_beta = float(hcl_beta)
+        if not neg_weight > 0:
+            raise ValueError("neg_weight must be positive.")
+        self.neg_weight = float(neg_weight)
         self.bpso_cfg = bpso_cfg or BPSOConfig(num_negatives=self.num_negatives)
         if bpso_selector is None and self.method in BPSO_VARIANTS:
             bpso_selector = functools.partial(default_bpso_selector, **BPSO_VARIANTS[self.method])
@@ -162,6 +166,7 @@ class ContrastiveLoss(nn.Module):
         # Subset InfoNCE loss (gradients flow through z on positive + selected K negatives)
         pos_logit = ((z * z[pos_idx]).sum(dim=-1, keepdim=True)) / self.tau  # (2B, 1)
         neg_logits = ((z.unsqueeze(1) * z[selected_idx]).sum(dim=-1)) / self.tau  # (2B, K)
+        neg_logits = neg_logits + math.log(self.neg_weight)
         logits = torch.cat([pos_logit, neg_logits], dim=1)
         targets = torch.zeros(two_b, dtype=torch.long, device=z.device)
         loss = F.cross_entropy(logits, targets)

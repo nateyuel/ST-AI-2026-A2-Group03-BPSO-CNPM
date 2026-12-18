@@ -193,3 +193,18 @@ def test_transforms_splits_and_configs() -> None:
     assert DATASET_SPECS["cifar10"].num_classes == 10
     assert c100["dataset"] == "cifar100" and c100["epochs"] == 100
     assert stl["dataset"] == "stl10" and stl["epochs"] == 50
+
+
+def test_neg_weight_corrects_the_subset_loss() -> None:
+    torch.manual_seed(0)
+    z1 = torch.nn.functional.normalize(torch.randn(32, 64), dim=-1)
+    z2 = torch.nn.functional.normalize(z1 + 0.5 * torch.randn(32, 64) / 8, dim=-1)
+    full, _ = ContrastiveLoss("simclr", tau=0.2)(z1, z2)
+    every_negative, _ = ContrastiveLoss("random_k", tau=0.2, num_negatives=62, neg_weight=1.0)(z1, z2)
+    assert torch.allclose(full, every_negative, atol=1e-5)
+
+    def mean_loss(weight):
+        crit = ContrastiveLoss("random_k", tau=0.2, num_negatives=8, neg_weight=weight)
+        return torch.stack([crit(z1, z2)[0] for _ in range(200)]).mean()
+
+    assert abs(mean_loss(62 / 8) - full) < 0.2 * abs(mean_loss(1.0) - full)

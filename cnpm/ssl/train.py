@@ -220,6 +220,7 @@ def train_level_b(
     num_negatives = int(config.get("num_negatives", 32))
     tau_plus = float(config.get("tau_plus", spec.class_prior))
     hcl_beta = float(config.get("hcl_beta", 1.0))
+    neg_weight = float(config.get("neg_weight", 1.0))
 
     probe_epochs = int(config.get("probe_epochs", 100))
     probe_lr = float(config.get("probe_lr", 0.1))
@@ -288,6 +289,7 @@ def train_level_b(
         hcl_beta=hcl_beta,
         bpso_cfg=bpso_cfg,
         bpso_selector=bpso_selector,
+        neg_weight=neg_weight,
     )
 
     optimizer = torch.optim.SGD(
@@ -394,6 +396,7 @@ def train_level_b(
                 "batch_size": batch_size,
                 "tau": tau,
                 "num_negatives": num_negatives,
+                "neg_weight": neg_weight,
                 "pool_size": bpso_cfg.pool_size,
                 "swarm_size": bpso_cfg.swarm_size,
                 "swarm_iters": bpso_cfg.num_iters,
