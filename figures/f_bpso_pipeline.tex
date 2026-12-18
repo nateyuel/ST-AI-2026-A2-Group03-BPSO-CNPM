@@ -1,0 +1,43 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  node distance=5mm and 6mm,
+  blk/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, inner sep=3pt, fill=white},
+  op/.style={draw, rounded corners=2pt, align=center, minimum height=15mm, inner sep=3pt, fill=blue!5},
+  res/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, inner sep=3pt, fill=green!8},
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  grad/.style={-{Stealth[length=2mm]}, semithick, dashed, red!70!black},
+]
+% Training path
+\node[blk] (img) {Batch of\\$B$ images};
+\node[blk, right=of img] (aug) {Two random\\augmentations\\($2B$ views)};
+\node[blk, right=of aug] (enc) {Encoder $f$\\(ResNet-18)};
+\node[blk, right=of enc] (head) {Projection\\head $h$};
+\node[blk, right=of head] (z) {Embeddings $z$\\$2B \times d$, unit norm};
+\node[res, right=9mm of z] (loss) {InfoNCE loss\\with the positive\\and $\mathcal{N}_i^K$};
+\draw[arr] (img) -- (aug);
+\draw[arr] (aug) -- (enc);
+\draw[arr] (enc) -- (head);
+\draw[arr] (head) -- (z);
+\draw[arr] (z) -- node[above, font=\footnotesize] {$S_{ij}$} (loss);
+% Selection path (no gradient)
+\node[op, below=17mm of img.south west, anchor=north west] (pool) {Strided pools\\$\mathcal{C}_i$, $|\mathcal{C}_i| = P$\\(O7)};
+\node[op, right=of pool] (mask) {Similarities $S_{ij}$,\\collisions $c_{ij}$,\\hard mask $\mathcal{M}_i$ (O2)};
+\node[op, right=of mask] (win) {Curriculum\\window $\mathcal{W}(t)$\\(O3)};
+\node[op, right=of win] (swarm) {Binary swarm per anchor:\\$M$ particles, $T$ iterations,\\repair (O1), inertia (O4),\\mutation (O5), seed (O6)};
+\draw[arr] (pool) -- (mask);
+\draw[arr] (mask) -- (win);
+\draw[arr] (win) -- (swarm);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners=3pt, fill=gray!4, fit=(pool)(mask)(win)(swarm), inner xsep=3mm, inner ysep=3mm, label={[font=\small\bfseries, anchor=south west]north west:BPSO-CNPM selection (detached, no gradient)}] (bpso) {};
+\end{scope}
+\draw[arr] (z.south) -- node[right, font=\footnotesize] {detach} (z.south |- bpso.north);
+\draw[arr] (swarm.east) -| node[pos=0.8, left, font=\footnotesize, align=center] {indices of $\mathcal{N}_i^K$\\($2B \times K$)} (loss.south);
+% Gradient path
+\draw[grad] (loss.north) -- ++(0,6mm) -| node[pos=0.25, above, font=\footnotesize] {gradient to $h$ and $f$} (enc.north);
+\draw[grad] (head.north |- {$(loss.north)+(0,6mm)$}) -- (head.north);
+\end{tikzpicture}
+\end{document}

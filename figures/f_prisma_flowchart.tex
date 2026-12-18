@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={font=\small\bfseries, rotate=90, anchor=center, text=black!70},
+  main/.style={draw, rounded corners=3pt, fill=blue!4, align=center, text width=8.0cm, minimum height=13mm, inner sep=4pt},
+  side/.style={draw, rounded corners=3pt, fill=gray!6, align=flush left, text width=6.6cm, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.4mm]}, semithick},
+]
+\node[main] (id) {\textbf{Records identified} in Scopus, IEEE Xplore, ACM DL\\and Web of Science (three Boolean queries, 2023 to 2026,\\searched separately for each paradigm)\\[2pt]\textit{Record-level counts not logged}};
+\node[main, below=9mm of id] (sc) {\textbf{Titles and abstracts screened} by each\\subsection lead against criteria I1 to I4 and E1 to E5\\[2pt]\textit{Record-level counts not logged}};
+\node[main, below=9mm of sc] (ft) {\textbf{Full-text reports assessed for eligibility}\\\mbox{$n=64$}\\(Paradigm A: 34, B: 17, C: 13)};
+\node[main, below=14mm of ft] (inc) {\textbf{Studies included in the synthesis}\\\mbox{$n=25$}\\(Paradigm A: 8, B: 8, C: 9)};
+\node[side, right=9mm of ft] (ex) {\textbf{Full-text reports excluded} ($n = 39$)\\[2pt]
+Not peer reviewed: 9\\
+Out of scope or venue: 18\\
+Outside date range: 1\\
+Full text not accessible: 1\\
+Reassigned or duplicate\\\hspace*{1em}across subsections: 7\\
+Background paper or\\\hspace*{1em}reserve comparator: 3};
+\draw[arr] (id) -- (sc);
+\draw[arr] (sc) -- (ft);
+\draw[arr] (ft) -- (inc);
+\draw[arr] (ft.east) -- (ex.west);
+\node[stage] at ([xshift=-7mm]id.west) {Identification};
+\node[stage] at ([xshift=-7mm]sc.west) {Screening};
+\node[stage] at ([xshift=-7mm]ft.west) {Eligibility};
+\node[stage] at ([xshift=-7mm]inc.west) {Included};
+\end{tikzpicture}
+\end{document}

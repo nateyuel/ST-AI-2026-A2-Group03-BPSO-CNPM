@@ -181,10 +181,12 @@ python -m analysis.stats --level-a-dir logs/level_a/full_20261204 --gpu-scaling-
 python -m analysis.plots --level-a-dir logs/level_a/full_20261204 --gpu-scaling-dir logs/level_a/gpu_scaling --level-b-dir logs/level_b --out-dir figures
 python -m analysis.paper_numbers
 python -m analysis.paper_tables
+python -m analysis.figure_walkthrough
 ```
 
 * **`analysis.stats` outputs:** `results/level_a_benchmark.csv` (Table 2, RQ1), `results/level_b_summary.csv` (Table 3, RQ2), `results/level_a_ablation.csv` (Table 4, RQ3), `results/level_a_gpu_scaling.csv`, `results/level_a_cpu_scaling.csv`, and `results/level_a_sensitivity.csv` (Table 5, RQ4).
 * **`analysis.plots` outputs:** `figures/f2_convergence.svg` (Figure F2), `figures/f3_fitness_boxplots.svg` (Figure F3), `figures/f4_level_b_curves.svg` (Figure F4), and `figures/f5_gpu_scaling.svg` (Figure F5), plus matching `.pdf` files.
+* **`analysis.figure_walkthrough` output:** `figures/vector_walkthrough.pdf`. The LaTeX sources of the PRISMA and pipeline diagrams are `figures/f_prisma_flowchart.tex` and `figures/f_bpso_pipeline.tex`.
 * **`analysis.paper_numbers` output:** `results/paper/00_numbers.tex`, the LaTeX macros for every result number quoted in the paper (means over finished seeds, differences of the printed values, Level A win counts and gaps, GPU cost, sensitivity values).
 * **`analysis.paper_tables` output:** `results/paper/08_results_tables.tex`, the paper's result tables generated directly from `results/*.csv` and the Level B logs.
 * `results/paper_tables_readable.md` and `results/paper_tables_latex.tex` are earlier draft tables kept for reference; the paper uses the files in `results/paper/`.
