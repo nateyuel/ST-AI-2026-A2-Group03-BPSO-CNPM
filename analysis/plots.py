@@ -296,11 +296,11 @@ def plot_f5_gpu_scaling(gpu_scaling_dir: Path, out_dir: Path) -> List[Path]:
             ax_rt.errorbar(batches, rt_ms, yerr=rt_std_ms, marker="o", capsize=3, label=lbl, color=color, linewidth=1.6)
             ax_mem.plot(batches, mem_mib, marker="s", label=lbl, color=color, linewidth=1.6)
 
-        ax_rt.set_title(f"{dlabel} — Tesla T4 Selector Runtime")
+        ax_rt.set_title(f"{dlabel}: Tesla T4 Selector Runtime")
         ax_rt.set_ylabel("Runtime (ms, Mean ± Std)")
         ax_rt.grid(True, alpha=0.25)
 
-        ax_mem.set_title(f"{dlabel} — Peak Allocated GPU Memory")
+        ax_mem.set_title(f"{dlabel}: Peak Allocated GPU Memory")
         ax_mem.set_xlabel("Batch Size B (2B Anchors)")
         ax_mem.set_ylabel("Peak GPU Memory (MiB)")
         ax_mem.set_xticks([64, 128, 256, 512])
