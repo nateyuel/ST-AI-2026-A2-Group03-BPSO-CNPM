@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "results" / "paper" / "08_results_tables.tex"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-DATASET_LABEL = {"cifar100": "CIFAR-100", "stl10": "STL-10"}
+DATASET_LABEL = {"cifar10": "CIFAR-10", "cifar100": "CIFAR-100", "stl10": "STL-10"}
 METHOD_LABEL = {
     "bpso_cnpm": "BPSO-CNPM",
     "random_k": "Random-K",
@@ -159,8 +159,10 @@ for path in sorted(glob.glob(str(REPO / "logs/level_b/*.jsonl"))):
         }
     )
 
+LEVEL_B_DATASETS = [d for d in DATASET_LABEL
+                    if all(sorted(r["seed"] for r in level_b_runs[(d, m)]) == [0, 1, 2] for m in METHOD_ORDER)]
 rq2_rows = []
-for dataset in ("cifar100", "stl10"):
+for dataset in LEVEL_B_DATASETS:
     for method in METHOD_ORDER:
         runs = level_b_runs[(dataset, method)]
         rq2_rows.append(
@@ -172,7 +174,7 @@ for dataset in ("cifar100", "stl10"):
                 pm([r["lp5"] for r in runs], 2),
                 pm([r["knn1"] for r in runs], 2),
                 pm([r["fnr"] for r in runs], 2),
-                pm([r["vram"] for r in runs], 1),
+                num(mean([r["vram"] for r in runs]), 0),
                 pm([r["sec"] for r in runs], 1),
             )
         )
@@ -300,20 +302,22 @@ lines += [
     "\\caption{Level B end-to-end ResNet-18 evaluation, mean $\\pm$ sample standard deviation over three seeds. "
     "LP@1 and LP@5 are linear-probe top-1 and top-5 accuracy; kNN@1 uses $k=200$. "
     "FNR is the selected false-negative rate in percent. "
-    "VRAM is the maximum peak allocated GPU memory over epochs, in MiB. "
+    "VRAM is the maximum peak allocated GPU memory over epochs, in MiB, averaged over seeds. "
     "s/ep is the wall-clock training time per epoch in seconds, averaged over epochs and then over seeds; "
     "runs were sometimes paired on two GPUs, so s/ep is confounded and is not a clean cost comparison (see Section~\\ref{subsec:rq4}). "
     "The 510-negative rows are full-batch baselines.}",
     "\\label{tab:rq2_levelb}",
-    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrrrrrr@{}}",
+    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrr@{}}",
     "\\toprule",
-    "Dataset & Method & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM & s/ep \\\\",
+    "Method & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM & s/ep \\\\",
     "\\midrule",
 ]
 for i, row in enumerate(rq2_rows):
-    if i in (6,):
-        lines.append("\\midrule")
-    lines.append(" & ".join(map(str, row)) + " \\\\")
+    if i % len(METHOD_ORDER) == 0:
+        if i:
+            lines.append("\\midrule")
+        lines.append(f"\\multicolumn{{8}}{{@{{}}l}}{{\\textit{{{row[0]}}}}} \\\\")
+    lines.append(" & ".join(map(str, row[1:])) + " \\\\")
 lines += [
     "\\bottomrule",
     "\\end{tabular*}",
@@ -493,7 +497,7 @@ for _metric, _dir in _B_METRICS:
     ps = []
     for _m in _B_BASELINES:
         diffs = []
-        for _ds in ("cifar100", "stl10"):
+        for _ds in LEVEL_B_DATASETS:
             ours = {r["seed"]: r for r in level_b_runs[(_ds, "bpso_cnpm")]}
             base = {r["seed"]: r for r in level_b_runs[(_ds, _m)]}
             assert sorted(ours) == sorted(base) == [0, 1, 2], (_ds, _m)
@@ -505,12 +509,19 @@ for _metric, _dir in _B_METRICS:
         wtl_b[(_m, _metric)] = (sign, p, better)
         ps.append(p)
     wtl_b_holm_min[_metric] = min(holm(ps))
+    for _m, _adj in zip(_B_BASELINES, holm(ps)):
+        wtl_b[(_m, _metric)] += (_adj,)
+_n_pairs = 3 * len(LEVEL_B_DATASETS)
+_WORD = {2: "two", 3: "three", 6: "six", 9: "nine"}
+_holm_survivors = sum(v[3] < 0.05 for v in wtl_b.values())
 wtl_b_rows = []
 for _m in _B_BASELINES:
     row = [METHOD_LABEL[_m]]
     for _metric, _ in _B_METRICS:
-        sign, p, better = wtl_b[(_m, _metric)]
-        row.append(f"{'$-$' if sign == '-' else sign} ({num(p, 3)}; {better}/6)")
+        sign, p, better, adj = wtl_b[(_m, _metric)]
+        dagger = "^{\\dagger}" if adj < 0.05 else ""
+        cell = f"${'-' if sign == '-' else sign}{dagger}$" if dagger or sign == "-" else sign
+        row.append(f"{cell} ({num(p, 3)}; {better}/{_n_pairs})")
     wtl_b_rows.append(row)
 _wtl_b_counts = ["+/=/$-$"]
 for _metric, _ in _B_METRICS:
@@ -574,11 +585,13 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{3pt}",
-    "\\caption{Level B Win/Tie/Loss of BPSO-CNPM against each baseline. Each test pairs the six runs that share a dataset and a seed "
-    "(two datasets times seeds 0, 1, and 2) and uses the exact two-sided Wilcoxon signed-rank test. "
-    "Each cell gives the outcome at $p<0.05$, the exact $p$, and the number of the six pairs in which BPSO-CNPM is better. "
-    "FNR counts lower as better. With six pairs the smallest attainable $p$ is 0.031. "
-    f"After Holm correction over the five baselines, the smallest adjusted $p$ is {num(_holm_floor, 3)}, so no Level B difference is significant after correction.}}",
+    f"\\caption{{Level B Win/Tie/Loss of BPSO-CNPM against each baseline. Each test pairs the {_WORD[_n_pairs]} runs that share a dataset and a seed "
+    f"({_WORD[len(LEVEL_B_DATASETS)]} datasets times seeds 0, 1, and 2) and uses the exact two-sided Wilcoxon signed-rank test. "
+    f"Each cell gives the outcome at $p<0.05$, the exact $p$, and the number of the {_WORD[_n_pairs]} pairs in which BPSO-CNPM is better. "
+    f"FNR counts lower as better. With {_WORD[_n_pairs]} pairs the smallest attainable $p$ is {num(2 / 2 ** _n_pairs, 3)}. "
+    + (f"A dagger marks the {_holm_survivors} outcomes that stay below 0.05 after Holm correction over the five baselines.}}"
+       if _holm_survivors else
+       f"After Holm correction over the five baselines, the smallest adjusted $p$ is {num(_holm_floor, 3)}, so no Level B difference is significant after correction.}}"),
     "\\label{tab:wtl_levelb}",
     "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrr@{}}",
     "\\toprule",
@@ -597,7 +610,7 @@ lines += [
     "\\begin{table}[t]",
     "\\centering",
     "\\footnotesize",
-    "\\setlength{\\tabcolsep}{2.5pt}",
+    "\\setlength{\\tabcolsep}{1.4pt}",
     "\\caption{Core component ablation on frozen embeddings at $P=128$ and $K=16$, 30 paired seeds, averaged over the snapshots of each dataset. "
     "Row (a) is the Random-K baseline of Table~\\ref{tab:rq1_detail}: under the same budget of 1,000 evaluations it draws uniformly random $K$-subsets of the masked pool and keeps the best, so it uses the hard mask but no guided search. "
     "Standard SimCLR has no selection step, so unguided random search is its closest counterpart on frozen embeddings; SimCLR itself is compared in training in Table~\\ref{tab:rq2_levelb}. "
@@ -616,6 +629,41 @@ for row in core_rows:
     lines.append(" & ".join(row) + " \\\\")
 lines += ["\\bottomrule", "\\end{tabular*}", "\\end{table}", ""]
 
+# ---------------------------------------------------------------- training-level ablation (CIFAR-100)
+_TRAIN_ROWS = [("simclr", "(a) Standard SimCLR"),
+               ("bpso_cnpm_no_fn", "(b) No FN penalty (O2)"),
+               ("bpso_cnpm_no_repair", "(c) No exact $K$ repair (O1)"),
+               ("bpso_cnpm", "(d) Full BPSO-CNPM")]
+_train_runs = {m: {r["seed"]: r for r in level_b_runs[("cifar100", m)]} for m, _ in _TRAIN_ROWS}
+HAS_TRAIN_ABLATION = all(sorted(v) == [0, 1, 2] for v in _train_runs.values())
+if HAS_TRAIN_ABLATION:
+    lines += [
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\footnotesize",
+        "\\setlength{\\tabcolsep}{3pt}",
+        "\\caption{Component ablation in end-to-end training on CIFAR-100 (ResNet-18, 100 epochs, seeds 0, 1, and 2), mean $\\pm$ sample standard deviation. "
+        "Row (a) uses all 510 negatives; rows (b) and (c) remove one operator from the full method and keep $K=32$. "
+        "The last column compares each row with the full method on LP@1: the exact two-sided Wilcoxon signed-rank $p$ over the three seed pairs and the number of pairs in which the full method is better. "
+        "With three pairs the smallest attainable $p$ is 0.25, so these tests cannot reach 0.05; Table~\\ref{tab:ablation_core} tests the same two components with 30 seeds, on the search objective rather than on accuracy.}",
+        "\\label{tab:ablation_train}",
+        "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrr@{}}",
+        "\\toprule",
+        "Variant & LP@1 & LP@5 & kNN@1 & FNR & vs.\\ full (LP@1) \\\\",
+        "\\midrule",
+    ]
+    _full = _train_runs["bpso_cnpm"]
+    for _m, _label in _TRAIN_ROWS:
+        _runs = [_train_runs[_m][sd] for sd in (0, 1, 2)]
+        if _m == "bpso_cnpm":
+            _vs = "ref."
+        else:
+            _d = [_full[sd]["lp1"] - _train_runs[_m][sd]["lp1"] for sd in (0, 1, 2)]
+            _vs = f"$p={num(exact_wilcoxon(_d), 2)}$; {sum(x > 0 for x in _d)}/3"
+        lines.append(" & ".join([_label, pm([r["lp1"] for r in _runs]), pm([r["lp5"] for r in _runs]),
+                                 pm([r["knn1"] for r in _runs]), pm([r["fnr"] for r in _runs]), _vs]) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular*}", "\\end{table}", ""]
+
 # Wrap each table in a command so the results text can place it next to the
 # subsection that discusses it, instead of all tables floating at the start.
 import re as _re
@@ -624,12 +672,13 @@ _names = {"tab:rq1_summary": "resultsTableRQOne", "tab:rq2_levelb": "resultsTabl
           "tab:rq3_ablation": "resultsTableRQThree", "tab:rq4_scaling": "resultsTableRQFourScaling",
           "tab:rq4_sensitivity": "resultsTableRQFourSensitivity", "tab:rq1_detail": "resultsTableRQOneDetail",
           "tab:wtl_levela": "resultsTableWTLLevelA", "tab:wtl_levelb": "resultsTableWTLLevelB",
-          "tab:ablation_core": "resultsTableAblationCore"}
+          "tab:ablation_core": "resultsTableAblationCore", "tab:ablation_train": "resultsTableAblationTrain"}
 def _wrap(m):
     block = m.group(0)
     label = _re.search(r"\\label\{(tab:[a-z0-9_]+)\}", block).group(1)
     return "\\newcommand{\\%s}{%%\n%s}" % (_names[label], block)
 _wrapped = _re.sub(r"\\begin\{table\}.*?\\end\{table\}", _wrap, _text, flags=_re.S)
-assert _wrapped.count("\\newcommand") == 9, "expected nine wrapped tables"
+_expected = 9 + HAS_TRAIN_ABLATION
+assert _wrapped.count("\\newcommand") == _expected, f"expected {_expected} wrapped tables"
 OUT.write_text(_wrapped, encoding="utf-8")
-print(f"wrote 9 tables to {OUT}")
+print(f"wrote {_expected} tables to {OUT} (Level B datasets: {', '.join(LEVEL_B_DATASETS)})")

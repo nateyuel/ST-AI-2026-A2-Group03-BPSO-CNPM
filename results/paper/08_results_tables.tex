@@ -28,25 +28,35 @@ $P$ & $K$ & Cases & BPSO & SA & Gap (\%) & Better & Worse & $A_{12}$ \\
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\caption{Level B end-to-end ResNet-18 evaluation, mean $\pm$ sample standard deviation over three seeds. LP@1 and LP@5 are linear-probe top-1 and top-5 accuracy; kNN@1 uses $k=200$. FNR is the selected false-negative rate in percent. VRAM is the maximum peak allocated GPU memory over epochs, in MiB. s/ep is the wall-clock training time per epoch in seconds, averaged over epochs and then over seeds; runs were sometimes paired on two GPUs, so s/ep is confounded and is not a clean cost comparison (see Section~\ref{subsec:rq4}). The 510-negative rows are full-batch baselines.}
+\caption{Level B end-to-end ResNet-18 evaluation, mean $\pm$ sample standard deviation over three seeds. LP@1 and LP@5 are linear-probe top-1 and top-5 accuracy; kNN@1 uses $k=200$. FNR is the selected false-negative rate in percent. VRAM is the maximum peak allocated GPU memory over epochs, in MiB, averaged over seeds. s/ep is the wall-clock training time per epoch in seconds, averaged over epochs and then over seeds; runs were sometimes paired on two GPUs, so s/ep is confounded and is not a clean cost comparison (see Section~\ref{subsec:rq4}). The 510-negative rows are full-batch baselines.}
 \label{tab:rq2_levelb}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Dataset & Method & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM & s/ep \\
+Method & Neg. & LP@1 & LP@5 & kNN@1 & FNR & VRAM & s/ep \\
 \midrule
-CIFAR-100 & BPSO-CNPM & 32 & 49.78 $\pm$ 0.12 & 79.57 $\pm$ 0.10 & 51.22 $\pm$ 0.23 & 2.08 $\pm$ 0.01 & 1477.0 $\pm$ 0.0 & 79.1 $\pm$ 18.5 \\
-CIFAR-100 & Random-K & 32 & 47.23 $\pm$ 0.19 & 77.49 $\pm$ 0.15 & 49.43 $\pm$ 0.12 & 1.00 $\pm$ 0.00 & 1316.5 $\pm$ 0.0 & 71.4 $\pm$ 15.8 \\
-CIFAR-100 & Top-K & 32 & 43.08 $\pm$ 3.37 & 72.25 $\pm$ 3.54 & 45.08 $\pm$ 3.43 & 4.28 $\pm$ 0.20 & 1316.5 $\pm$ 0.0 & 69.1 $\pm$ 18.1 \\
-CIFAR-100 & SimCLR & 510 & 50.63 $\pm$ 0.33 & 80.31 $\pm$ 0.06 & 51.87 $\pm$ 0.36 & 1.00 $\pm$ 0.00 & 1314.8 $\pm$ 0.0 & 50.8 $\pm$ 1.7 \\
-CIFAR-100 & DCL & 510 & 52.00 $\pm$ 0.13 & 81.46 $\pm$ 0.17 & 52.52 $\pm$ 0.39 & 1.00 $\pm$ 0.00 & 1314.8 $\pm$ 0.0 & 46.3 $\pm$ 0.9 \\
-CIFAR-100 & HCL & 510 & 50.66 $\pm$ 0.02 & 79.26 $\pm$ 0.22 & 50.13 $\pm$ 0.16 & 1.00 $\pm$ 0.00 & 1314.8 $\pm$ 0.0 & 79.6 $\pm$ 0.7 \\
+\multicolumn{8}{@{}l}{\textit{CIFAR-10}} \\
+BPSO-CNPM & 32 & 83.49 $\pm$ 0.20 & 99.40 $\pm$ 0.03 & 82.94 $\pm$ 0.13 & 13.21 $\pm$ 0.02 & 1477 & 85.6 $\pm$ 2.8 \\
+Random-K & 32 & 81.65 $\pm$ 0.10 & 99.21 $\pm$ 0.03 & 81.78 $\pm$ 0.08 & 10.00 $\pm$ 0.01 & 1317 & 73.6 $\pm$ 1.0 \\
+Top-K & 32 & 59.64 $\pm$ 32.44 & 89.27 $\pm$ 16.56 & 63.99 $\pm$ 24.05 & 21.31 $\pm$ 6.45 & 1317 & 76.1 $\pm$ 3.0 \\
+SimCLR & 510 & 84.21 $\pm$ 0.27 & 99.33 $\pm$ 0.03 & 83.81 $\pm$ 0.14 & 10.00 $\pm$ 0.01 & 1315 & 73.5 $\pm$ 0.4 \\
+DCL & 510 & 73.28 $\pm$ 0.11 & 98.39 $\pm$ 0.06 & 70.05 $\pm$ 0.25 & 10.00 $\pm$ 0.01 & 1315 & 75.0 $\pm$ 2.2 \\
+HCL & 510 & 76.24 $\pm$ 0.17 & 98.74 $\pm$ 0.07 & 72.72 $\pm$ 0.11 & 10.00 $\pm$ 0.01 & 1315 & 79.3 $\pm$ 7.1 \\
 \midrule
-STL-10 & BPSO-CNPM & 32 & 76.35 $\pm$ 0.54 & 99.09 $\pm$ 0.06 & 78.07 $\pm$ 0.16 & 13.99 $\pm$ 0.26 & 4930.5 $\pm$ 0.0 & 381.7 $\pm$ 26.0 \\
-STL-10 & Random-K & 32 & 75.28 $\pm$ 0.12 & 98.99 $\pm$ 0.08 & 77.34 $\pm$ 0.25 & 10.04 $\pm$ 0.05 & 4811.1 $\pm$ 0.0 & 366.4 $\pm$ 39.7 \\
-STL-10 & Top-K & 32 & 74.28 $\pm$ 1.27 & 98.75 $\pm$ 0.17 & 75.47 $\pm$ 0.89 & 32.77 $\pm$ 0.33 & 4811.1 $\pm$ 0.0 & 386.5 $\pm$ 11.0 \\
-STL-10 & SimCLR & 510 & 77.72 $\pm$ 0.24 & 99.15 $\pm$ 0.08 & 78.74 $\pm$ 0.21 & 9.93 $\pm$ 0.00 & 4811.4 $\pm$ 0.5 & 314.7 $\pm$ 27.8 \\
-STL-10 & DCL & 510 & 67.63 $\pm$ 0.09 & 98.15 $\pm$ 0.04 & 65.13 $\pm$ 0.11 & 9.93 $\pm$ 0.00 & 4811.1 $\pm$ 0.0 & 332.8 $\pm$ 62.2 \\
-STL-10 & HCL & 510 & 70.45 $\pm$ 0.05 & 98.21 $\pm$ 0.02 & 67.42 $\pm$ 0.17 & 9.93 $\pm$ 0.00 & 4811.1 $\pm$ 0.0 & 407.0 $\pm$ 1.9 \\
+\multicolumn{8}{@{}l}{\textit{CIFAR-100}} \\
+BPSO-CNPM & 32 & 49.78 $\pm$ 0.12 & 79.57 $\pm$ 0.10 & 51.22 $\pm$ 0.23 & 2.08 $\pm$ 0.01 & 1477 & 79.1 $\pm$ 18.5 \\
+Random-K & 32 & 47.23 $\pm$ 0.19 & 77.49 $\pm$ 0.15 & 49.43 $\pm$ 0.12 & 1.00 $\pm$ 0.00 & 1317 & 71.4 $\pm$ 15.8 \\
+Top-K & 32 & 43.08 $\pm$ 3.37 & 72.25 $\pm$ 3.54 & 45.08 $\pm$ 3.43 & 4.28 $\pm$ 0.20 & 1317 & 69.1 $\pm$ 18.1 \\
+SimCLR & 510 & 50.63 $\pm$ 0.33 & 80.31 $\pm$ 0.06 & 51.87 $\pm$ 0.36 & 1.00 $\pm$ 0.00 & 1315 & 50.8 $\pm$ 1.7 \\
+DCL & 510 & 52.00 $\pm$ 0.13 & 81.46 $\pm$ 0.17 & 52.52 $\pm$ 0.39 & 1.00 $\pm$ 0.00 & 1315 & 46.3 $\pm$ 0.9 \\
+HCL & 510 & 50.66 $\pm$ 0.02 & 79.26 $\pm$ 0.22 & 50.13 $\pm$ 0.16 & 1.00 $\pm$ 0.00 & 1315 & 79.6 $\pm$ 0.7 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{STL-10}} \\
+BPSO-CNPM & 32 & 76.35 $\pm$ 0.54 & 99.09 $\pm$ 0.06 & 78.07 $\pm$ 0.16 & 13.99 $\pm$ 0.26 & 4931 & 381.7 $\pm$ 26.0 \\
+Random-K & 32 & 75.28 $\pm$ 0.12 & 98.99 $\pm$ 0.08 & 77.34 $\pm$ 0.25 & 10.04 $\pm$ 0.05 & 4811 & 366.4 $\pm$ 39.7 \\
+Top-K & 32 & 74.28 $\pm$ 1.27 & 98.75 $\pm$ 0.17 & 75.47 $\pm$ 0.89 & 32.77 $\pm$ 0.33 & 4811 & 386.5 $\pm$ 11.0 \\
+SimCLR & 510 & 77.72 $\pm$ 0.24 & 99.15 $\pm$ 0.08 & 78.74 $\pm$ 0.21 & 9.93 $\pm$ 0.00 & 4811 & 314.7 $\pm$ 27.8 \\
+DCL & 510 & 67.63 $\pm$ 0.09 & 98.15 $\pm$ 0.04 & 65.13 $\pm$ 0.11 & 9.93 $\pm$ 0.00 & 4811 & 332.8 $\pm$ 62.2 \\
+HCL & 510 & 70.45 $\pm$ 0.05 & 98.21 $\pm$ 0.02 & 67.42 $\pm$ 0.17 & 9.93 $\pm$ 0.00 & 4811 & 407.0 $\pm$ 1.9 \\
 \bottomrule
 \end{tabular*}
 \end{table}}
@@ -189,17 +199,17 @@ Total & & & & 198/1/41 \\
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Level B Win/Tie/Loss of BPSO-CNPM against each baseline. Each test pairs the six runs that share a dataset and a seed (two datasets times seeds 0, 1, and 2) and uses the exact two-sided Wilcoxon signed-rank test. Each cell gives the outcome at $p<0.05$, the exact $p$, and the number of the six pairs in which BPSO-CNPM is better. FNR counts lower as better. With six pairs the smallest attainable $p$ is 0.031. After Holm correction over the five baselines, the smallest adjusted $p$ is 0.156, so no Level B difference is significant after correction.}
+\caption{Level B Win/Tie/Loss of BPSO-CNPM against each baseline. Each test pairs the nine runs that share a dataset and a seed (three datasets times seeds 0, 1, and 2) and uses the exact two-sided Wilcoxon signed-rank test. Each cell gives the outcome at $p<0.05$, the exact $p$, and the number of the nine pairs in which BPSO-CNPM is better. FNR counts lower as better. With nine pairs the smallest attainable $p$ is 0.004. A dagger marks the 15 outcomes that stay below 0.05 after Holm correction over the five baselines.}
 \label{tab:wtl_levelb}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 BPSO-CNPM vs. & LP@1 & LP@5 & kNN@1 & FNR \\
 \midrule
-Random-K & + (0.031; 6/6) & + (0.031; 6/6) & + (0.031; 6/6) & $-$ (0.031; 0/6) \\
-Top-K & + (0.031; 6/6) & + (0.031; 6/6) & + (0.031; 6/6) & + (0.031; 6/6) \\
-SimCLR & $-$ (0.031; 0/6) & = (0.062; 1/6) & $-$ (0.031; 0/6) & $-$ (0.031; 0/6) \\
-DCL & = (0.438; 3/6) & = (0.406; 3/6) & = (0.438; 3/6) & $-$ (0.031; 0/6) \\
-HCL & = (0.438; 3/6) & + (0.031; 6/6) & + (0.031; 6/6) & $-$ (0.031; 0/6) \\
+Random-K & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) & $-^{\dagger}$ (0.004; 0/9) \\
+Top-K & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) \\
+SimCLR & $-^{\dagger}$ (0.004; 0/9) & = (0.203; 4/9) & $-^{\dagger}$ (0.004; 0/9) & $-^{\dagger}$ (0.004; 0/9) \\
+DCL & = (0.055; 6/9) & = (0.887; 6/9) & = (0.055; 6/9) & $-^{\dagger}$ (0.004; 0/9) \\
+HCL & = (0.055; 6/9) & $+^{\dagger}$ (0.004; 9/9) & $+^{\dagger}$ (0.004; 9/9) & $-^{\dagger}$ (0.004; 0/9) \\
 \midrule
 +/=/$-$ & 2/2/1 & 3/2/0 & 3/1/1 & 1/0/4 \\
 \bottomrule
@@ -210,7 +220,7 @@ HCL & = (0.438; 3/6) & + (0.031; 6/6) & + (0.031; 6/6) & $-$ (0.031; 0/6) \\
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{1.4pt}
 \caption{Core component ablation on frozen embeddings at $P=128$ and $K=16$, 30 paired seeds, averaged over the snapshots of each dataset. Row (a) is the Random-K baseline of Table~\ref{tab:rq1_detail}: under the same budget of 1,000 evaluations it draws uniformly random $K$-subsets of the masked pool and keeps the best, so it uses the hard mask but no guided search. Standard SimCLR has no selection step, so unguided random search is its closest counterpart on frozen embeddings; SimCLR itself is compared in training in Table~\ref{tab:rq2_levelb}. Rows (b) and (c) remove one operator from the full method: (b) the false-negative (FN) mask and penalty, and (c) the exact $K$ repair, which is replaced by Bernoulli updates with a cardinality penalty. Obj. is the common objective (lower is better), FNR is the selected false-negative rate in percent, and Hard. is the mean similarity of the selected negatives. $p_{\mathrm{Holm}}$ is the largest Holm-corrected paired Wilcoxon $p$ across snapshots, with the correction families of Tables~\ref{tab:rq1_detail} and~\ref{tab:rq3_ablation}, and $A_{12}$ is the median probability that the full method is better.}
 \label{tab:ablation_core}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
@@ -223,6 +233,25 @@ Variant & Obj. & FNR & Hard. & $p_{\mathrm{Holm}}$ & $A_{12}$ & Obj. & FNR & Har
 (b) No FN penalty (O2) & 0.1664 & 3.18 & 0.281 & $1.3\times10^{-8}$ & 1.000 & 0.2350 & 31.39 & 0.290 & $1.3\times10^{-8}$ & 1.000 \\
 (c) No exact $K$ repair (O1) & 0.1684 & 2.96 & 0.274 & $1.3\times10^{-8}$ & 1.000 & 0.2369 & 28.85 & 0.263 & $1.3\times10^{-8}$ & 1.000 \\
 (d) Full BPSO-CNPM & 0.1427 & 2.81 & 0.254 & ref. & ref. & 0.2006 & 22.85 & 0.234 & ref. & ref. \\
+\bottomrule
+\end{tabular*}
+\end{table}}
+
+\newcommand{\resultsTableAblationTrain}{%
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Component ablation in end-to-end training on CIFAR-100 (ResNet-18, 100 epochs, seeds 0, 1, and 2), mean $\pm$ sample standard deviation. Row (a) uses all 510 negatives; rows (b) and (c) remove one operator from the full method and keep $K=32$. The last column compares each row with the full method on LP@1: the exact two-sided Wilcoxon signed-rank $p$ over the three seed pairs and the number of pairs in which the full method is better. With three pairs the smallest attainable $p$ is 0.25, so these tests cannot reach 0.05; Table~\ref{tab:ablation_core} tests the same two components with 30 seeds, on the search objective rather than on accuracy.}
+\label{tab:ablation_train}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Variant & LP@1 & LP@5 & kNN@1 & FNR & vs.\ full (LP@1) \\
+\midrule
+(a) Standard SimCLR & 50.63 $\pm$ 0.33 & 80.31 $\pm$ 0.06 & 51.87 $\pm$ 0.36 & 1.00 $\pm$ 0.00 & $p=0.25$; 0/3 \\
+(b) No FN penalty (O2) & 49.92 $\pm$ 0.10 & 79.68 $\pm$ 0.10 & 51.45 $\pm$ 0.27 & 2.31 $\pm$ 0.01 & $p=0.50$; 1/3 \\
+(c) No exact $K$ repair (O1) & 49.87 $\pm$ 0.26 & 79.64 $\pm$ 0.22 & 51.44 $\pm$ 0.31 & 2.19 $\pm$ 0.01 & $p=1.00$; 2/3 \\
+(d) Full BPSO-CNPM & 49.78 $\pm$ 0.12 & 79.57 $\pm$ 0.10 & 51.22 $\pm$ 0.23 & 2.08 $\pm$ 0.01 & ref. \\
 \bottomrule
 \end{tabular*}
 \end{table}}

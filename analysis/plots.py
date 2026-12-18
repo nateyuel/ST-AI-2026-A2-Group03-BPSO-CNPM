@@ -231,13 +231,13 @@ def plot_f4_level_b_curves(level_b_dir: Path, out_dir: Path) -> List[Path]:
                 fnr_runs[ds][method][seed][ep] = float(r["fnr_selected"])
 
     method_order = ["bpso_cnpm", "simclr", "hcl", "dcl", "topk", "random_k"]
-    fig, axes = plt.subplots(2, 2, figsize=(10.5, 7.0))
+    fig, axes = plt.subplots(2, 3, figsize=(11.0, 6.2))
 
-    for col, (ds, dlabel) in enumerate([("cifar100", "CIFAR-100"), ("stl10", "STL-10")]):
+    for col, (ds, dlabel) in enumerate([("cifar10", "CIFAR-10"), ("cifar100", "CIFAR-100"), ("stl10", "STL-10")]):
         for row_idx, (source, ylabel, title_suffix) in enumerate(
             [
-                (runs[ds], "Linear Probe Top-1 (%)", "Linear Probe Accuracy"),
-                (fnr_runs[ds], "False-Negative Rate", "Selected FNR"),
+                (runs[ds], "Linear Probe Top-1 (%)", "linear probe"),
+                (fnr_runs[ds], "False-Negative Rate", "selected FNR"),
             ]
         ):
             ax = axes[row_idx, col]
@@ -257,13 +257,13 @@ def plot_f4_level_b_curves(level_b_dir: Path, out_dir: Path) -> List[Path]:
                 if arr.shape[0] > 1:
                     ax.fill_between(common_epochs, mean_v - std_v, mean_v + std_v, color=color, alpha=0.14)
 
-            ax.set_title(f"{dlabel} — {title_suffix}")
+            ax.set_title(f"{dlabel}: {title_suffix}")
             ax.set_xlabel("Epoch")
             ax.set_ylabel(ylabel)
             ax.grid(True, alpha=0.25)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.04))
+    fig.legend(handles, labels, loc="lower center", ncol=6, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.0))
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     return _save_figure(fig, out_dir, "f4_level_b_curves")
 

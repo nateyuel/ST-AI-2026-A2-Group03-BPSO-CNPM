@@ -38,7 +38,7 @@ METHODS = {  # log name -> macro prefix
     "dcl": "dcl",
     "hcl": "hcl",
 }
-DATASETS = {"cifar100": "Cifar", "stl10": "Stl"}  # log name -> macro infix
+DATASETS = {"cifar10": "CifarTen", "cifar100": "Cifar", "stl10": "Stl"}  # log name -> macro infix
 TARGET_SEEDS = 3
 
 
@@ -133,6 +133,25 @@ for dset, dname in DATASETS.items():
     add(f"aheadHcl{dname}LP", fmt(diff(bpso["lp"], hcl["lp"]), 2), src + ", BPSO minus HCL (positive: BPSO ahead)")
     ratio = None if not topk["fnr"] or not bpso["fnr"] else topk["fnr"] / bpso["fnr"]
     add(f"fnrRatioTopk{dname}", fmt(ratio, 1), src + ", Top-K FNR divided by BPSO FNR")
+
+# ---------------------------------------------------------------- collapsed Top-K seed and training ablation
+def final(dset, method, metric):
+    recs = finished[(dset, method)]
+    return [recs[s][metric] for s in sorted(recs)]
+
+src = "logs/level_b, cifar10 topk"
+worst = min(range(3), key=lambda s: final("cifar10", "topk", "linear_probe_top1")[s])
+kept = [s for s in range(3) if s != worst]
+add("topkCifarTenWorstLP", fmt(final("cifar10", "topk", "linear_probe_top1")[worst], 2), src + f", seed {worst}, linear probe top-1")
+add("gapTopkCifarTenKeptLP", fmt(statistics.fmean(final("cifar10", "bpso_cnpm", "linear_probe_top1")[s]
+    - final("cifar10", "topk", "linear_probe_top1")[s] for s in kept), 2), src + f", BPSO minus Top-K over seeds {kept}")
+for method, pre in (("bpso_cnpm_no_fn", "noFn"), ("bpso_cnpm_no_repair", "noRepair")):
+    src = f"logs/level_b, cifar100 {method}, seeds 0 to 2"
+    add(f"{pre}CifarLP", fmt(statistics.fmean(final("cifar100", method, "linear_probe_top1")), 2), src + ", mean linear probe top-1")
+    add(f"{pre}CifarFNRPct", fmt(100 * statistics.fmean(final("cifar100", method, "fnr_selected")), 2), src + ", mean false-negative rate in percent")
+    add(f"{pre}CifarCollapseMax", max(final("cifar100", method, "collapsed_epochs")), src + ", most collapsed epochs over seeds")
+add("fullCifarFNRPct", fmt(100 * statistics.fmean(final("cifar100", "bpso_cnpm", "fnr_selected")), 2),
+    "logs/level_b, cifar100 bpso_cnpm, mean false-negative rate in percent")
 
 # ---------------------------------------------------------------- Level A
 bench_path = REPO / "logs/level_a/full_20261204/benchmark_summary.csv"
@@ -344,6 +363,14 @@ for _ds, _name in (("cifar100", "Cifar"), ("stl10", "Stl")):
     add(f"selOverhead{_name}", fmt(_sec, 1), f"selector ms per call x batches per epoch, {_ds}, seconds")
     add(f"selOverheadPct{_name}", fmt(100 * _sec / _simclr_sec[_ds], 0),
         f"selector seconds per epoch as a percentage of the mean SimCLR seconds per epoch, {_ds}")
+
+_sec_ten = {}
+for _m in ("bpso_cnpm", "simclr"):
+    _sec_ten[_m] = statistics.fmean(
+        statistics.fmean(float(json.loads(l)["sec_per_epoch"]) for l in open(p, encoding="utf-8") if l.strip())
+        for p in sorted(glob.glob(str(REPO / f"logs/level_b/cifar10_{_m}_seed*.jsonl"))))
+add("secGapCifarTen", fmt(_sec_ten["bpso_cnpm"] - _sec_ten["simclr"], 1),
+    "logs/level_b, cifar10, mean seconds per epoch, BPSO minus SimCLR")
 
 # ---------------------------------------------------------------- write file
 lines = [
