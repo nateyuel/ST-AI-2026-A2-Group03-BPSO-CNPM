@@ -48,6 +48,20 @@ mask helper relaxes it; `mask_relaxed_anchor_fraction` records how often this
 happens. CPU test results do not establish CUDA performance or replace Level A
 experiments.
 
+### Debiased log-det objective
+
+Setting `objective: debiased_dpp` in a Level B config replaces the default
+windowed fitness with a score to maximize over subsets of exactly K negatives:
+
+    F(S) = mean_j exp(s_j / tau) * 1[s_j <= cos_fn] + lambda_div * logdet(E E^T + dpp_eps * I)
+
+The shared-neighbor hard mask still applies before the search. The objective
+needs exact-K repair, so `bpso_cnpm_no_repair` rejects it. Setting
+`pool_mode: distinct` draws one random view of P different images per anchor
+instead of the default strided pool. Both options default to the original
+behavior and apply to Level B only; the Level A benchmark uses the windowed
+fitness.
+
 ### Level A development pilot
 
 The six baseline optimizers and BPSO-CNPM share fixed candidate pools, masks,
