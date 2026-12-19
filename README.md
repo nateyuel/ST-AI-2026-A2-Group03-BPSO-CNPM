@@ -62,6 +62,12 @@ instead of the default strided pool. Both options default to the original
 behavior and apply to Level B only; the Level A benchmark uses the windowed
 fitness.
 
+Setting `abc_cycles` above 0 adds Artificial Bee Colony 1-swap refinement of the
+personal bests after the swarm: each cycle has an employed and an onlooker phase
+and costs 2M evaluations. `swarm_iters: 7` with `abc_cycles: 4` matches the
+default 15 iterations before stagnation mutations, which add more evaluations
+to the longer swarm. Budgeted searches (Level A) reject this option.
+
 ### Level A development pilot
 
 The six baseline optimizers and BPSO-CNPM share fixed candidate pools, masks,
