@@ -8,14 +8,15 @@ BPSO-CNPM optimizer engine and the Level B SSL training loss in
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+import functools
 import math
 from typing import Dict, Tuple
 
 import torch
 
 from cnpm.engine.fitness import (
-    build_strided_pools, collision_scores, curriculum_window, fitness,
-    gather_pool, hard_mask, window_distance,
+    build_distinct_pools, build_strided_pools, collision_scores, curriculum_window,
+    debiased_dpp_fitness, fitness, gather_pool, hard_mask, window_distance,
 )
 from cnpm.engine.operators import (
     greedy_window_seed, inertia, repair, swap_mutation, transfer, update_velocity,
@@ -40,6 +41,11 @@ class BPSOConfig:
     knn_k: int = 10
     delta: float = 0.5
     delta_sim: float = 0.95
+    objective: str = "windowed"   # or "debiased_dpp" (InfoNCE score + log-det)
+    pool_mode: str = "strided"    # or "distinct" (one view of P different images)
+    tau: float = 0.2
+    cos_fn: float = 0.7
+    dpp_eps: float = 1e-3
 
 
 @torch.no_grad()
@@ -83,11 +89,20 @@ def select_negatives(
         raise ValueError("Swarm size and stagnation_q must be positive; num_iters must be nonnegative.")
     if not 1 <= cfg.knn_k <= cfg.pool_size:
         raise ValueError("knn_k must lie between 1 and P.")
-    for name in ("w_max", "w_min", "c1", "c2", "v_max", "lambda_div", "lambda_fn", "lambda_cur", "delta", "delta_sim"):
+    for name in ("w_max", "w_min", "c1", "c2", "v_max", "lambda_div", "lambda_fn", "lambda_cur", "delta", "delta_sim", "tau", "cos_fn", "dpp_eps"):
         if not math.isfinite(getattr(cfg, name)):
             raise ValueError(f"{name} must be finite.")
     if not 0 <= cfg.w_min <= cfg.w_max or min(cfg.c1, cfg.c2, cfg.v_max, cfg.lambda_div, cfg.lambda_fn, cfg.lambda_cur) < 0:
         raise ValueError("Weights and velocity bounds must be nonnegative, with w_min <= w_max.")
+    if cfg.objective not in ("windowed", "debiased_dpp"):
+        raise ValueError(f"Unknown objective '{cfg.objective}'.")
+    if cfg.pool_mode not in ("strided", "distinct"):
+        raise ValueError(f"Unknown pool_mode '{cfg.pool_mode}'.")
+    if cfg.tau <= 0 or cfg.dpp_eps <= 0:
+        raise ValueError("tau and dpp_eps must be positive.")
+    use_dpp = cfg.objective == "debiased_dpp"
+    if use_dpp and not repair_enabled:
+        raise ValueError("The log-det objective requires exact-K repair.")
     # Share the RNG already seeded and saved by the training checkpoint code.
     # Reseeding a private generator per batch would repeat the search sequence.
     if z.device.type == "cuda":
@@ -102,31 +117,46 @@ def select_negatives(
     with torch.autocast(device_type=z.device.type, enabled=False):
         z = z.detach().float()
         a = z.shape[0]
-        pool = build_strided_pools(a, cfg.pool_size, generator, z.device)
+        build_pools = build_distinct_pools if cfg.pool_mode == "distinct" else build_strided_pools
+        pool = build_pools(a, cfg.pool_size, generator, z.device)
         similarities, candidates = gather_pool(z, pool)
         collisions = collision_scores(z, pool, cfg.knn_k)
         if fn_aware:
             mask = hard_mask(similarities, collisions, cfg.delta, cfg.delta_sim, cfg.num_negatives)
         else:
-            cfg = replace(cfg, lambda_fn=0.0)
+            cfg = replace(cfg, lambda_fn=0.0, cos_fn=1.01)
             mask = torch.zeros_like(similarities, dtype=torch.bool)
         low, high = curriculum_window(epoch, total_epochs)
         distances = window_distance(similarities, low, high)
+        objective = None
+        if use_dpp:
+            # Seeds one particle with the hardest candidates below the cutoff.
+            distances = (similarities > cfg.cos_fn).to(similarities.dtype)
+            objective = functools.partial(
+                debiased_dpp_fitness, S=similarities,
+                gram=torch.matmul(candidates, candidates.transpose(1, 2)),
+                K=cfg.num_negatives, tau=cfg.tau, cos_fn=cfg.cos_fn,
+                lambda_div=cfg.lambda_div, eps=cfg.dpp_eps,
+            )
 
         best, final_values, terms, _ = search_pool(
             similarities, candidates, collisions, distances, mask, cfg, generator,
-            repair_enabled=repair_enabled,
+            repair_enabled=repair_enabled, objective=objective,
         )
         if not repair_enabled:
             best = repair(best.unsqueeze(1), mask, cfg.num_negatives, generator).squeeze(1)
         selected_positions = best.topk(cfg.num_negatives, dim=1).indices
         selected = pool.gather(1, selected_positions)
-        stats = {
-            "mean_fitness": float(final_values.mean().item()),
-            "mean_collision": terms["C"],
-            "mean_redundancy": terms["R"],
-            "mean_curriculum_distance": terms["W"],
-        }
+        stats = {"mean_fitness": float(final_values.mean().item())}
+        if use_dpp:
+            stats["mean_collision"] = float(collisions.gather(1, selected_positions).mean().item())
+            stats["mean_filtered_hardness"] = terms["E"]
+            stats["mean_log_det"] = terms["D"]
+            stats["over_cutoff_fraction"] = float(distances.gather(1, selected_positions).mean().item())
+        else:
+            stats["mean_collision"] = terms["C"]
+            stats["mean_redundancy"] = terms["R"]
+            stats["mean_curriculum_distance"] = terms["W"]
         if fn_aware:
             original_mask = (collisions > cfg.delta) | (similarities > cfg.delta_sim)
             stats["mask_relaxed_anchor_fraction"] = float((original_mask & ~mask).any(dim=1).float().mean().item())

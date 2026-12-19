@@ -280,6 +280,11 @@ def train_level_b(
         lambda_cur=float(config.get("lambda_cur", 1.0)),
         knn_k=int(config.get("collision_knn_k", 10)),
         delta=float(config.get("collision_delta", 0.5)),
+        objective=str(config.get("objective", "windowed")),
+        pool_mode=str(config.get("pool_mode", "strided")),
+        tau=tau,
+        cos_fn=float(config.get("cos_fn", 0.7)),
+        dpp_eps=float(config.get("dpp_eps", 1e-3)),
     )
     criterion = ContrastiveLoss(
         method=method,
@@ -400,6 +405,12 @@ def train_level_b(
                 "pool_size": bpso_cfg.pool_size,
                 "swarm_size": bpso_cfg.swarm_size,
                 "swarm_iters": bpso_cfg.num_iters,
+                "objective": bpso_cfg.objective,
+                "pool_mode": bpso_cfg.pool_mode,
+                "cos_fn": bpso_cfg.cos_fn,
+                "dpp_eps": bpso_cfg.dpp_eps,
+                "lambda_div": bpso_cfg.lambda_div,
+                "tau_plus": tau_plus,
                 "val_split": val_split,
             },
         }

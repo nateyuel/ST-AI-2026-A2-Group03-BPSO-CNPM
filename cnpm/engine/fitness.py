@@ -69,6 +69,40 @@ def build_strided_pools(
 
 
 @torch.no_grad()
+def build_distinct_pools(
+    two_b: int,
+    pool_size: int,
+    generator: torch.Generator,
+    device: torch.device | str,
+) -> torch.LongTensor:
+    """Draw P different images per anchor, then one random view of each.
+
+    Args:
+        two_b: Number of anchors ``A = 2B`` (must be even).
+        pool_size: Number of candidates ``P``, at most ``B - 1``.
+        generator: Torch RNG used for the images and views.
+        device: Device on which to return the tensor.
+
+    Returns:
+        LongTensor of shape ``(A, P)`` that never holds the anchor's own image.
+    """
+    a, p = int(two_b), int(pool_size)
+    if a % 2 != 0:
+        raise ValueError(f"two_b must be even, got {two_b}.")
+    b = a // 2
+    if not 1 <= p <= b - 1:
+        raise ValueError(f"Distinct pools need 1 <= P <= B - 1 = {b - 1}, got {p}.")
+
+    gen_dev = generator.device
+    scores = torch.rand((a, b), generator=generator, device=gen_dev)
+    rows = torch.arange(a, device=gen_dev)
+    scores[rows, rows % b] = -1.0
+    images = scores.topk(p, dim=1).indices
+    views = torch.randint(0, 2, (a, p), generator=generator, device=gen_dev)
+    return (images + b * views).to(device)
+
+
+@torch.no_grad()
 def gather_pool(z: torch.Tensor, pool_idx: torch.LongTensor) -> Tuple[torch.Tensor, torch.Tensor]:
     """Gather pool candidates and compute anchor-candidate cosine similarities.
 
@@ -269,4 +303,48 @@ def fitness(
         "C": float(collision.mean().item()),
         "W": float(curriculum.mean().item()),
     }
+    return f, stats
+
+
+@torch.no_grad()
+def debiased_dpp_fitness(
+    X: torch.Tensor,
+    S: torch.Tensor,
+    gram: torch.Tensor,
+    K: int,
+    tau: float,
+    cos_fn: float,
+    lambda_div: float,
+    eps: float = 1e-3,
+) -> Tuple[torch.Tensor, Dict[str, float]]:
+    """Negated collision-filtered InfoNCE score plus DPP log-det diversity.
+
+    Args:
+        X: Binary particles of shape ``(A, M, P)`` with exactly ``K`` ones each.
+        S: Anchor-candidate similarities of shape ``(A, P)``.
+        gram: Candidate similarities ``Zc Zc^T`` of shape ``(A, P, P)``.
+        K: Number of selected negatives per particle.
+        tau: InfoNCE temperature.
+        cos_fn: Similarity above which a candidate earns no hardness reward.
+        lambda_div: Weight of the log-det term.
+        eps: Ridge added to the subset Gram matrix.
+
+    Returns:
+        ``(f, stats)`` where ``f`` has shape ``(A, M)`` and lower is better.
+    """
+    if not bool((X.sum(dim=-1) == K).all()):
+        raise ValueError("The log-det objective needs exactly K negatives per particle.")
+    reward = torch.exp(S / tau) * (S <= cos_fn)
+    hardness = (X * reward.unsqueeze(1)).sum(dim=-1) / K
+
+    idx = X.topk(K, dim=-1).indices
+    a = X.shape[0]
+    rows = torch.arange(a, device=X.device).view(a, 1, 1, 1)
+    sub = gram[rows, idx.unsqueeze(-1), idx.unsqueeze(-2)]
+    sub = sub + eps * torch.eye(K, device=X.device, dtype=gram.dtype)
+    chol = torch.linalg.cholesky(sub)
+    log_det = 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1)
+
+    f = -(hardness + lambda_div * log_det)
+    stats = {"E": float(hardness.mean().item()), "D": float(log_det.mean().item())}
     return f, stats
