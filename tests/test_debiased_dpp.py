@@ -111,7 +111,7 @@ def test_objective_trains_and_repairless_variant_is_rejected():
         select_negatives(z.detach(), 1, 10, _cfg(), repair_enabled=False)
 
 
-@pytest.mark.parametrize("change", [{"objective": "x"}, {"pool_mode": "x"}, {"tau": 0.0}, {"dpp_eps": 0.0}])
+@pytest.mark.parametrize("change", [{"objective": "x"}, {"pool_mode": "x"}, {"tau": 0.0}, {"dpp_eps": 0.0}, {"abc_cycles": -1}])
 def test_invalid_options_fail(change):
     with pytest.raises(ValueError):
         select_negatives(_unit(16, 12), 1, 10, replace(_cfg(), **change))
@@ -131,10 +131,10 @@ def test_config_options_reach_the_search(monkeypatch):
     monkeypatch.setattr(train, "get_ssl_loader", lambda **kw: [])
     monkeypatch.setattr(train, "get_probe_loaders", lambda **kw: (None, None, None, 100))
     config = dict(dataset="cifar100", tau=0.3, objective="debiased_dpp", pool_mode="distinct",
-                  cos_fn=0.6, dpp_eps=0.01, lambda_div=0.05, neg_weight=16)
+                  cos_fn=0.6, dpp_eps=0.01, lambda_div=0.05, neg_weight=16, abc_cycles=4)
     with pytest.raises(Reached):
         train.train_level_b(config, "bpso_cnpm", 0)
     cfg = seen["bpso_cfg"]
-    assert (cfg.objective, cfg.pool_mode, cfg.tau, cfg.cos_fn, cfg.dpp_eps, cfg.lambda_div) == (
-        "debiased_dpp", "distinct", 0.3, 0.6, 0.01, 0.05)
+    assert (cfg.objective, cfg.pool_mode, cfg.tau, cfg.cos_fn, cfg.dpp_eps, cfg.lambda_div, cfg.abc_cycles) == (
+        "debiased_dpp", "distinct", 0.3, 0.6, 0.01, 0.05, 4)
     assert seen["neg_weight"] == 16

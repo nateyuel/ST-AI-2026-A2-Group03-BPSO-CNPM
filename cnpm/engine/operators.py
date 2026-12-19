@@ -227,3 +227,48 @@ def swap_mutation(
     out.scatter_(-1, idx_one, one_new)
     out.scatter_(-1, idx_zero, zero_new)
     return out
+
+
+@torch.no_grad()
+def abc_swap(
+    X: torch.Tensor,
+    partner: torch.Tensor,
+    gram: torch.Tensor,
+    mask: torch.BoolTensor,
+    generator: torch.Generator,
+    temperature: float = 0.1,
+) -> torch.Tensor:
+    """Propose one Artificial Bee Colony 1-swap neighbor per food source.
+
+    Redundant negatives are more likely to leave. The entering candidate comes
+    from the partner source when it offers one, otherwise from the whole pool.
+
+    Args:
+        X: Binary food sources of shape ``(A, M, P)``.
+        partner: Partner food sources of shape ``(A, M, P)``.
+        gram: Candidate similarities of shape ``(A, P, P)``.
+        mask: Forbidden positions of shape ``(A, P)``.
+        generator: Torch RNG used for sampling.
+        temperature: Softmax temperature of the redundancy preference.
+
+    Returns:
+        Neighbors of shape ``(A, M, P)`` with unchanged cardinality.
+    """
+    selected = X > 0.5
+    open_slots = ~selected & ~mask.unsqueeze(1)
+    offered = open_slots & (partner > 0.5)
+    entering = torch.where(offered.any(dim=-1, keepdim=True), offered, open_slots)
+
+    k = X.sum(dim=-1, keepdim=True).clamp(min=2.0)
+    diagonal = torch.diagonal(gram, dim1=-2, dim2=-1).unsqueeze(1)
+    redundancy = (torch.matmul(X, gram) - diagonal) / (k - 1.0)
+
+    u = _uniform(X.shape, generator, X.device, X.dtype).clamp(1e-6, 1.0 - 1e-6)
+    gumbel = -torch.log(-torch.log(u))
+    leave = (redundancy / temperature + gumbel).masked_fill(~selected, float("-inf")).argmax(-1, keepdim=True)
+    v = _uniform(X.shape, generator, X.device, X.dtype)
+    enter = v.masked_fill(~entering, -1.0).argmax(-1, keepdim=True)
+
+    swapped = X.scatter(-1, leave, 0.0).scatter(-1, enter, 1.0)
+    possible = selected.any(-1, keepdim=True) & entering.any(-1, keepdim=True)
+    return torch.where(possible, swapped, X)

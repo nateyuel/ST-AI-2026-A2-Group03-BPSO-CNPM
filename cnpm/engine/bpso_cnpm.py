@@ -19,7 +19,7 @@ from cnpm.engine.fitness import (
     debiased_dpp_fitness, fitness, gather_pool, hard_mask, window_distance,
 )
 from cnpm.engine.operators import (
-    greedy_window_seed, inertia, repair, swap_mutation, transfer, update_velocity,
+    abc_swap, greedy_window_seed, inertia, repair, swap_mutation, transfer, update_velocity,
 )
 
 
@@ -46,6 +46,7 @@ class BPSOConfig:
     tau: float = 0.2
     cos_fn: float = 0.7
     dpp_eps: float = 1e-3
+    abc_cycles: int = 0           # ABC 1-swap cycles after the swarm (2M evaluations each)
 
 
 @torch.no_grad()
@@ -101,6 +102,10 @@ def select_negatives(
     if cfg.tau <= 0 or cfg.dpp_eps <= 0:
         raise ValueError("tau and dpp_eps must be positive.")
     use_dpp = cfg.objective == "debiased_dpp"
+    if not isinstance(cfg.abc_cycles, int) or isinstance(cfg.abc_cycles, bool) or cfg.abc_cycles < 0:
+        raise ValueError("abc_cycles must be a nonnegative integer.")
+    if cfg.abc_cycles and not repair_enabled:
+        raise ValueError("ABC refinement requires exact-K repair.")
     if use_dpp and not repair_enabled:
         raise ValueError("The log-det objective requires exact-K repair.")
     # Share the RNG already seeded and saved by the training checkpoint code.
@@ -182,6 +187,8 @@ def search_pool(
     dtype = similarities.dtype
     if evaluation_budget is not None and (evaluation_budget < cfg.swarm_size or evaluation_budget % cfg.swarm_size):
         raise ValueError("BPSO budget must be a positive multiple of swarm_size.")
+    if evaluation_budget is not None and cfg.abc_cycles:
+        raise ValueError("ABC refinement is not supported in budgeted searches.")
     evaluations = 0
     history = []
     def raw_fitness(particles):
@@ -266,6 +273,33 @@ def search_pool(
             update_bests()
             stalled[mutate] = 0
             record()
+
+    if cfg.abc_cycles:
+        gram = torch.matmul(candidates, candidates.transpose(1, 2))
+        m = cfg.swarm_size
+
+        def pick(sources, index):
+            return sources.gather(1, index.unsqueeze(-1).expand(-1, -1, p))
+
+        for _ in range(cfg.abc_cycles):
+            for onlooker in (False, True):
+                if onlooker:
+                    # Rank-based choice, so better sources attract more bees.
+                    draws = torch.rand((a, m, 2), device=device, generator=generator)
+                    order = personal_values.argsort(dim=1)
+                    source = order.gather(1, (draws * m).long().clamp(max=m - 1).min(dim=-1).values)
+                else:
+                    source = torch.arange(m, device=device).expand(a, m)
+                shift = torch.randint(1, max(2, m), (a, m), device=device, generator=generator)
+                particles = abc_swap(pick(personal, source), pick(personal, (source + shift) % m),
+                                     gram, mask, generator)
+                values = evaluate(particles)
+                # Several onlookers may share a source; keep its best neighbor.
+                same = source.unsqueeze(1) == torch.arange(m, device=device).view(1, m, 1)
+                winner = values.unsqueeze(1).masked_fill(~same, float("inf")).argmin(dim=-1)
+                winner_values = values.gather(1, winner).masked_fill(~same.any(dim=-1), float("inf"))
+                particles, values = pick(particles, winner), winner_values
+                update_bests()
 
     final_values, terms = raw_fitness(best.unsqueeze(1))
     return best, final_values.squeeze(1), terms, history

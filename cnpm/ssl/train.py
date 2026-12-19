@@ -285,6 +285,7 @@ def train_level_b(
         tau=tau,
         cos_fn=float(config.get("cos_fn", 0.7)),
         dpp_eps=float(config.get("dpp_eps", 1e-3)),
+        abc_cycles=int(config.get("abc_cycles", 0)),
     )
     criterion = ContrastiveLoss(
         method=method,
@@ -409,6 +410,7 @@ def train_level_b(
                 "pool_mode": bpso_cfg.pool_mode,
                 "cos_fn": bpso_cfg.cos_fn,
                 "dpp_eps": bpso_cfg.dpp_eps,
+                "abc_cycles": bpso_cfg.abc_cycles,
                 "lambda_div": bpso_cfg.lambda_div,
                 "tau_plus": tau_plus,
                 "val_split": val_split,
