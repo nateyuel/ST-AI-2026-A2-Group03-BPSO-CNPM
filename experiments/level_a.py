@@ -16,7 +16,7 @@ import yaml
 from cnpm.baselines.exact_ref import enumerate_optimum, relative_gap
 from cnpm.baselines.optimizers import METHODS, SelectionProblem, optimize
 from cnpm.engine.bpso_cnpm import BPSOConfig
-from cnpm.engine.fitness import build_strided_pools, collision_scores, curriculum_window, hard_mask, window_distance
+from cnpm.engine.fitness import build_distinct_pools, build_strided_pools, collision_scores, curriculum_window, hard_mask, window_distance
 
 
 def digest(path):
@@ -49,7 +49,8 @@ def load_snapshot(path):
     return state, z, labels.repeat(2)
 
 
-def build_problem(path, cfg, anchors=50, instance_seed=0, pool_mode='strided', window_mode='raw'):
+def build_problem(path, cfg, anchors=50, instance_seed=0, pool_mode=None, window_mode='raw'):
+    pool_mode = pool_mode or cfg.pool_mode
     state, z, labels = load_snapshot(path)
     n = len(z) // 2
     if not 1 <= anchors <= n or cfg.pool_size > len(z) - 2:
@@ -60,6 +61,8 @@ def build_problem(path, cfg, anchors=50, instance_seed=0, pool_mode='strided', w
     anchor_idx = torch.randperm(n, generator=generator)[:anchors]
     if pool_mode == 'strided':
         pool = build_strided_pools(len(z), cfg.pool_size, generator, 'cpu')[anchor_idx]
+    elif pool_mode == 'distinct':
+        pool = build_distinct_pools(len(z), cfg.pool_size, generator, 'cpu')[anchor_idx]
     elif pool_mode == 'random':
         random_scores = torch.rand((anchors, len(z)), generator=generator)
         rows = torch.arange(anchors)
@@ -75,7 +78,9 @@ def build_problem(path, cfg, anchors=50, instance_seed=0, pool_mode='strided', w
     mask = hard_mask(similarities, collisions, cfg.delta, cfg.delta_sim, cfg.num_negatives)
     total_epochs = 100 if state['dataset'] == 'cifar100' else 50
     low, high = curriculum_window(state['epoch'], total_epochs)
-    if window_mode == 'raw':
+    if cfg.objective == 'debiased_dpp':
+        distances = (similarities > cfg.cos_fn).to(similarities.dtype)
+    elif window_mode == 'raw':
         distances = window_distance(similarities, low, high)
     elif window_mode == 'percentile':
         bounds = torch.quantile(similarities, torch.tensor([low, high], dtype=similarities.dtype), dim=1)
@@ -227,6 +232,7 @@ def main():
     parser.add_argument('--stage', choices=('pilot', 'benchmark'), default='pilot')
     parser.add_argument('--seed', type=int, help='Run just this optimizer seed.')
     parser.add_argument('--method', choices=METHODS, help='Run just this method.')
+    parser.add_argument('--snapshot', help='Run just this snapshot path.')
     args = parser.parse_args()
     with open(args.config) as stream:
         config = yaml.safe_load(stream)
@@ -234,6 +240,10 @@ def main():
         config['seeds'] = [args.seed]
     if args.method is not None:
         config['methods'] = [args.method]
+    if args.snapshot is not None:
+        if args.snapshot not in config['snapshots']:
+            parser.error(f'{args.snapshot} is not listed in the config.')
+        config['snapshots'] = [args.snapshot]
     run(config, args.output, args.stage)
 
 

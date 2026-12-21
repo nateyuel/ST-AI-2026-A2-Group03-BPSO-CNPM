@@ -217,6 +217,9 @@ def _case_run(payload):
 
 
 def run_study(config, study, output):
+    base = BPSOConfig(**config['bpso'])
+    if base.objective != 'windowed' or base.pool_mode != 'strided':
+        raise ValueError('These studies use the windowed objective; run experiments.level_a instead.')
     config = {**config, 'snapshot_hashes': {p: digest(p) for p in config['snapshots']}}
     if len(set(config['seeds'])) != len(config['seeds']) or not config['seeds']:
         raise ValueError('Seeds must be nonempty and unique.')

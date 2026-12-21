@@ -50,6 +50,8 @@ def relative_gap(value: float, optimum: float):
 def quadratic_coefficients(problem, anchor):
     """Expand the shared low-rank objective without changing its meaning."""
     k, cfg = problem.K, problem.cfg
+    if cfg.objective != 'windowed':
+        raise ValueError('The quadratic reference only fits the windowed objective.')
     linear = (-problem.similarities[anchor] + cfg.lambda_fn * problem.collisions[anchor]
               + cfg.lambda_cur * problem.distances[anchor]) / k
     z = problem.candidates[anchor]
