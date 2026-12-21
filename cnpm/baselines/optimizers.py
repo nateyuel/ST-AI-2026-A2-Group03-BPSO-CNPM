@@ -10,7 +10,7 @@ import math
 import torch
 
 from cnpm.engine.bpso_cnpm import BPSOConfig, search_pool
-from cnpm.engine.fitness import fitness
+from cnpm.engine.fitness import debiased_dpp_fitness, fitness
 from cnpm.engine.operators import greedy_window_seed, repair, transfer, update_velocity
 
 METHODS = ('random_k', 'topk', 'window_topk', 'vanilla_bpso', 'binary_ga', 'simulated_annealing', 'bpso_cnpm')
@@ -33,7 +33,21 @@ class SelectionProblem:
     def evaluate(self, particles):
         return self.evaluate_with_terms(particles)[0]
 
+    def _debiased_dpp(self, particles):
+        if not hasattr(self, '_gram'):
+            self._gram = self.candidates @ self.candidates.transpose(1, 2)
+        # Penalty BPSO proposes wrong-sized sets; they score 0 before its penalty.
+        feasible = particles.sum(-1) == self.K
+        filler = torch.zeros_like(particles)
+        filler[..., :self.K] = 1
+        values, terms = debiased_dpp_fitness(
+            torch.where(feasible[..., None], particles, filler), self.similarities, self._gram,
+            self.K, self.cfg.tau, self.cfg.cos_fn, self.cfg.lambda_div, self.cfg.dpp_eps)
+        return values.masked_fill(~feasible, 0.0), terms
+
     def evaluate_with_terms(self, particles):
+        if self.cfg.objective == 'debiased_dpp':
+            return self._debiased_dpp(particles)
         if not self.dense_redundancy:
             return fitness(particles, self.similarities, self.candidates,
                        self.collisions, self.distances, self.K,
@@ -113,6 +127,7 @@ def optimize(problem: SelectionProblem, method: str, seed: int, budget: int = 10
         selected, values, _, history = search_pool(
             problem.similarities, problem.candidates, problem.collisions,
             problem.distances, problem.mask, cfg, generator, budget,
+            objective=problem.evaluate_with_terms if cfg.objective == 'debiased_dpp' else None,
         )
         return SearchResult(selected, values, history[-1]['evaluations'], history)
 
@@ -172,6 +187,8 @@ def optimize(problem: SelectionProblem, method: str, seed: int, budget: int = 10
     bound = (p / k) * (1 + abs(cfg.lambda_fn) + 2 * abs(cfg.lambda_cur))
     if k > 1:
         bound += abs(cfg.lambda_div) * (p * p + k) / (k * (k - 1))
+    if cfg.objective == 'debiased_dpp':
+        bound = math.exp(cfg.cos_fn / cfg.tau) + cfg.lambda_div * k * abs(math.log(cfg.dpp_eps))
     penalty = 2 * bound + 1
     personal, personal_values = x.clone(), values.clone()
     rows = torch.arange(a, device=device)

@@ -59,8 +59,8 @@ The shared-neighbor hard mask still applies before the search. The objective
 needs exact-K repair, so `bpso_cnpm_no_repair` rejects it. Setting
 `pool_mode: distinct` draws one random view of P different images per anchor
 instead of the default strided pool. Both options default to the original
-behavior and apply to Level B only; the Level A benchmark uses the windowed
-fitness.
+behavior. The full Level A studies use the windowed fitness; a separate Level A
+run (below) covers the log-det objective.
 
 Setting `abc_cycles` above 0 adds Artificial Bee Colony 1-swap refinement of the
 personal bests after the swarm: each cycle has an employed and an onlooker phase
@@ -168,6 +168,22 @@ python -m experiments.sensitivity --config configs/level_a_full.yaml --output OU
 python -m experiments.scaling --config configs/level_a_full.yaml --output OUTPUT/scaling
 python -m experiments.summarize_studies --output OUTPUT
 ```
+
+### Level A with the log-det objective
+
+These configs compare the same optimizers on the final objective and distinct
+pools: the training setting (P=128, K=32), and P=24, K=4 with exhaustive optima.
+
+```bash
+python -m experiments.level_a --stage benchmark \
+  --config configs/level_a_debiased_dpp_p128_k32.yaml --output OUTPUT/p128_k32.jsonl
+python -m experiments.level_a --stage benchmark \
+  --config configs/level_a_debiased_dpp_p24_k4.yaml --output OUTPUT/p24_k4.jsonl
+python -m analysis.level_a_debiased_dpp OUTPUT/*.jsonl --output OUTPUT/summary.csv
+```
+
+`--snapshot PATH` runs one snapshot, so the five can run in parallel. The
+summary adds `swarm_off`, the best of the first swarm (greedy start included).
 
 ## Level B Training & Evaluation
 
