@@ -185,6 +185,14 @@ python -m analysis.level_a_debiased_dpp OUTPUT/*.jsonl --output OUTPUT/summary.c
 `--snapshot PATH` runs one snapshot, so the five can run in parallel. The
 summary adds `swarm_off`, the best of the first swarm (greedy start included).
 
+### Results of the final method
+
+`python -m analysis.final_results` reads `logs/final`, `logs/level_b`, `logs/pilot` and
+`logs/level_a/debiased_dpp` and writes the tables and quoted numbers
+(`results/paper/08_final_results.tex`) and Figures 4 and 5 of the paper. It stops if any
+of the 48 final runs is missing, incomplete or has unexpected settings.
+`logs/pilot` holds the validation runs used to choose the settings.
+
 ## Level B Training & Evaluation
 
 All Level B runs use a ResNet-18 (CIFAR stem) backbone with a 2-layer $\ell_2$-normalized projection head ($d = 128$), $\tau = 0.2$, SGD ($\text{lr} = 0.06 \cdot B/256$, momentum $0.9$, weight decay $5 \times 10^{-4}$), 10-epoch linear warmup with cosine decay (5 epochs on STL-10), and mixed precision.

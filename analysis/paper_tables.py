@@ -276,7 +276,7 @@ lines = [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{3pt}",
-    "\\caption{Level A summary over 30 paired seeds and 50 anchors per seed. "
+    "\\caption{First version: Level A summary over 30 paired seeds and 50 anchors per seed. "
     "Cases counts the dataset and snapshot cases in each $(P,K)$ setting. "
     "The gap is the mean BPSO-CNPM optimality gap at $P=24$ and the reference gap otherwise; "
     "gaps at $P\\ge128$ are not optimality gaps. "
@@ -327,7 +327,7 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{3pt}",
-    "\\caption{Operator ablation at $P=128$ and $K=16$ over 30 seeds. "
+    "\\caption{First version: operator ablation at $P=128$ and $K=16$ over 30 seeds. "
     "Mean is the common objective averaged over the snapshots of each dataset (three for CIFAR-100, two for STL-10); lower is better. "
     "$p_{\\mathrm{Holm}}$ is the largest Holm-corrected paired Wilcoxon $p$ across snapshots. "
     "$A_{12}$ is the median effect size against the full method, where values above 0.5 mean the full method is better. "
@@ -349,7 +349,7 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{3pt}",
-    "\\caption{Tesla T4 selector scaling from 30 seeded repetitions per cell. "
+    "\\caption{Tesla T4 selector scaling, measured with the first version of the score, from 30 seeded repetitions per cell. "
     "Time includes pool setup, masking, and 15 swarm updates. "
     "Peak memory is the maximum allocated CUDA memory over the repetitions. "
     "The measured grid ends at $B=512$.}",
@@ -372,7 +372,7 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{4pt}",
-    "\\caption{One-factor sensitivity at the final snapshots, CIFAR-100 epoch 100 and STL-10 epoch 50, over 30 seeds. "
+    "\\caption{First version: one-factor sensitivity at the final snapshots, CIFAR-100 epoch 100 and STL-10 epoch 50, over 30 seeds. "
     "Each row changes one factor from the default of $K=16$, $\\lambda_{div}=0.5$ and $\\lambda_{fn}=1$, except the percentile-window row, which replaces the linear window. "
     "FNR is in percent and lower is better. Objective values are comparable only between rows that solve the same problem: the $K=4$ and $K=32$ rows change the subset size, and the percentile-window row changes the window inside the objective, so their objective values are not directly comparable with the default row.}",
     "\\label{tab:rq4_sensitivity}",
@@ -561,7 +561,7 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{4pt}",
-    "\\caption{Level A Win/Tie/Loss (+/=/$-$) of BPSO-CNPM against each baseline over the 40 cases "
+    "\\caption{First version: Level A Win/Tie/Loss (+/=/$-$) of BPSO-CNPM against each baseline over the 40 cases "
     "(five snapshots from the two datasets times eight $(P,K)$ settings), each with 30 paired seeds. "
     "A case is a win when the Holm-corrected paired Wilcoxon signed-rank test gives $p<0.05$ and $A_{12}>0.5$, "
     "a loss when $p<0.05$ and $A_{12}<0.5$, and a tie otherwise. "
@@ -611,11 +611,11 @@ lines += [
     "\\centering",
     "\\footnotesize",
     "\\setlength{\\tabcolsep}{1.4pt}",
-    "\\caption{Core component ablation on frozen embeddings at $P=128$ and $K=16$, 30 paired seeds, averaged over the snapshots of each dataset. "
-    "Row (a) is the Random-K baseline of Table~\\ref{tab:rq1_detail}: under the same budget of 1,000 evaluations it draws uniformly random $K$-subsets of the masked pool and keeps the best, so it uses the hard mask but no guided search. "
-    "Standard SimCLR has no selection step, so unguided random search is its closest counterpart on frozen embeddings; SimCLR itself is compared in training in Table~\\ref{tab:rq2_levelb}. "
+    "\\caption{First version: core component ablation on frozen embeddings at $P=128$ and $K=16$, 30 paired seeds, averaged over the snapshots of each dataset. "
+    "Row (a) is the Random-K baseline of the 40-case benchmark: under the same budget of 1,000 evaluations it draws uniformly random $K$-subsets of the masked pool and keeps the best, so it uses the hard mask but no guided search. "
+    "Standard SimCLR has no selection step, so unguided random search is its closest counterpart on frozen embeddings; Table~\\ref{tab:ablation_train} compares SimCLR in training. "
     "Rows (b) and (c) remove one operator from the full method: (b) the false-negative (FN) mask and penalty, and (c) the exact $K$ repair, which is replaced by Bernoulli updates with a cardinality penalty. Obj. is the common objective (lower is better), FNR is the selected false-negative rate in percent, "
-    "and Hard. is the mean similarity of the selected negatives. $p_{\\mathrm{Holm}}$ is the largest Holm-corrected paired Wilcoxon $p$ across snapshots, with the correction families of Tables~\\ref{tab:rq1_detail} and~\\ref{tab:rq3_ablation}, "
+    "and Hard. is the mean similarity of the selected negatives. $p_{\\mathrm{Holm}}$ is the largest Holm-corrected paired Wilcoxon $p$ across snapshots, corrected within the benchmark for row (a) and within Table~\\ref{tab:rq3_ablation} for the others, "
     "and $A_{12}$ is the median probability that the full method is better.}",
     "\\label{tab:ablation_core}",
     "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrrr@{}}",

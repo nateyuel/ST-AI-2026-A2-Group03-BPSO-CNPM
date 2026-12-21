@@ -16,8 +16,8 @@ cand = np.stack([np.cos(theta), np.sin(theta)], axis=1)
 anchor = np.array([1.0, 0.0])
 S = cand @ anchor
 masked = [True, False, False, False, False]
-sig = {1: [0.500, 0.460, 0.829, 0.254, 0.416], 2: [0.520, 0.560, 0.480, 0.840, 0.160]}
-K, LOW, HIGH = 2, 0.2, 0.5
+sig = {1: [0.500, 0.460, 0.641, 0.555, 0.440], 2: [0.520, 0.221, 0.805, 0.540, 0.579]}
+K, COS_FN = 2, 0.7
 
 
 def top_k(values):
@@ -26,7 +26,7 @@ def top_k(values):
 
 
 sel = {m: top_k(sig[m]) for m in (1, 2)}
-assert sel[1] == [1, 2] and sel[2] == [1, 3]
+assert sel[1] == [2, 3] and sel[2] == [2, 4]
 
 RED, BLUE, AMBER = "#c0392b", "#1f4e9c", "#f0c75e"
 GREEN1, GREEN2, GREY = "#1b7f3b", "#7cc47f", "#bdbdbd"
@@ -40,7 +40,7 @@ for ax in axes:
 ax = axes[0]
 arc = np.linspace(-0.05, math.radians(130), 200)
 ax.plot(np.cos(arc), np.sin(arc), color="#d0d0d0", lw=0.8, zorder=0)
-ax.add_patch(Wedge((0, 0), 1.0, math.degrees(math.acos(HIGH)), math.degrees(math.acos(LOW)),
+ax.add_patch(Wedge((0, 0), 1.0, 0, math.degrees(math.acos(COS_FN)),
                    color=AMBER, alpha=0.55, lw=0, zorder=0))
 ax.annotate("", xy=anchor, xytext=(0, 0),
             arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.4, mutation_scale=13))
@@ -96,14 +96,14 @@ ax.set_xlabel("candidate $j$ (left: particle 1, right: particle 2)")
 ax.set_ylabel(r"$\sigma(v'_{mj})$")
 ax.set_ylim(0, 1)
 ax.spines[["top", "right"]].set_visible(False)
-ax.set_title(f"(c) Repair keeps the top $K={K}$ unmasked")
+ax.set_title(f"(c) Projection keeps the top $K={K}$")
 
 handles = [
     Patch(facecolor="white", edgecolor=RED, hatch="////", label=r"masked ($S>\delta_S$ or $c>\delta$)"),
-    Patch(color=GREEN1, label=r"particle 1 selects $\{2,3\}$"),
-    Patch(color=GREEN2, label=r"particle 2 selects $\{2,4\}$"),
+    Patch(color=GREEN1, label=r"particle 1 selects $\{3,4\}$"),
+    Patch(color=GREEN2, label=r"particle 2 selects $\{3,5\}$"),
     Patch(color=GREY, label="not selected"),
-    Patch(color=AMBER, alpha=0.55, label=r"window $\mathcal{W}(1)=[0.2,0.5]$"),
+    Patch(color=AMBER, alpha=0.55, label=r"$S>\cos\theta_{fn}$: no reward"),
 ]
 fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=8,
            handlelength=1.6, columnspacing=1.2, bbox_to_anchor=(0.5, 0.0))
