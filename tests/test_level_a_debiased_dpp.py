@@ -8,7 +8,7 @@ import torch
 import yaml
 
 from analysis.level_a_debiased_dpp import load_seed_means, summarize
-from cnpm.baselines.exact_ref import cp_sat_reference, enumerate_optimum
+from cnpm.baselines.exact_ref import enumerate_optimum, quadratic_coefficients
 from cnpm.baselines.optimizers import METHODS, SelectionProblem, optimize
 from cnpm.engine.bpso_cnpm import BPSOConfig
 from experiments.level_a import build_problem, run
@@ -66,7 +66,7 @@ def test_exhaustive_optimum_matches_manual_enumeration():
         best = min(manual(p, a, list(c)) for c in itertools.combinations(range(1, 8), 3))
         assert values[a].item() == pytest.approx(best, abs=1e-9)
     with pytest.raises(ValueError, match='windowed'):
-        cp_sat_reference(p)
+        quadratic_coefficients(p, 0)
 
 
 def test_wrong_sized_particles_never_beat_feasible_ones():
