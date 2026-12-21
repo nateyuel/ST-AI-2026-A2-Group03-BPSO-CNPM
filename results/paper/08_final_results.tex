@@ -101,6 +101,20 @@
 \@namedef{fin@small.hit.vanilla_bpso.c100}{16.1}
 \@namedef{fin@small.gap.vanilla_bpso.stl}{4.854}
 \@namedef{fin@small.hit.vanilla_bpso.stl}{16.6}
+\@namedef{fin@la.refgap.bpso_cnpm.c100}{2.28}
+\@namedef{fin@la.refgap.simulated_annealing.c100}{2.56}
+\@namedef{fin@la.refgap.window_topk.c100}{7.42}
+\@namedef{fin@la.refgap.topk.c100}{7.57}
+\@namedef{fin@la.refgap.binary_ga.c100}{9.83}
+\@namedef{fin@la.refgap.random_k.c100}{28.77}
+\@namedef{fin@la.refgap.vanilla_bpso.c100}{40.78}
+\@namedef{fin@la.refgap.bpso_cnpm.stl}{2.75}
+\@namedef{fin@la.refgap.simulated_annealing.stl}{2.31}
+\@namedef{fin@la.refgap.window_topk.stl}{11.50}
+\@namedef{fin@la.refgap.topk.stl}{11.88}
+\@namedef{fin@la.refgap.binary_ga.stl}{8.81}
+\@namedef{fin@la.refgap.random_k.stl}{26.15}
+\@namedef{fin@la.refgap.vanilla_bpso.stl}{38.79}
 \@namedef{fin@lp.bpso.c10}{84.88}
 \@namedef{fin@lp5.bpso.c10}{99.42}
 \@namedef{fin@knn.bpso.c10}{84.22}
@@ -567,6 +581,38 @@ Top-K & 0.257 & 92.7 & 0.390 & 94.0 & 5/0/0 \\
 Binary GA & 0.037 & 96.7 & 0.036 & 96.4 & 5/0/0 \\
 Random search & 3.933 & 17.1 & 3.225 & 15.4 & 5/0/0 \\
 Vanilla BPSO & 6.173 & 16.1 & 4.854 & 16.6 & 5/0/0 \\
+\bottomrule
+\end{tabular*}
+\end{table}}
+
+\newcommand{\finalTableStats}{%
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Statistics of the final score over 30 independent runs at $P=128$ and $K=32$; higher is better. Best is the best of the 30 run means. Gap is the mean distance to the best solution that any method found for the same anchor, which is not a proven optimum. $p$ is the Holm-corrected paired Wilcoxon test against BPSO-CNPM.}
+\label{tab:rq1_stats}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Optimizer & Mean $\pm$ std & Best & Gap (\%) & $p$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{CIFAR-100, epoch 100}} \\
+BPSO-CNPM & 2.1224 $\pm$ 0.0032 & 2.1316 & 2.28 & ref. \\
+Simulated annealing & 2.1162 $\pm$ 0.0044 & 2.1240 & 2.56 & $<0.001$ \\
+Greedy start & 2.0176 $\pm$ 0.0000 & 2.0176 & 7.42 & $<0.001$ \\
+Top-K & 2.0152 $\pm$ 0.0000 & 2.0152 & 7.57 & $<0.001$ \\
+Binary GA & 1.9601 $\pm$ 0.0056 & 1.9731 & 9.83 & $<0.001$ \\
+Random search & 1.5502 $\pm$ 0.0071 & 1.5639 & 28.77 & $<0.001$ \\
+Vanilla BPSO & 1.2867 $\pm$ 0.0170 & 1.3215 & 40.78 & $<0.001$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{STL-10, epoch 50}} \\
+BPSO-CNPM & 2.1261 $\pm$ 0.0035 & 2.1334 & 2.75 & ref. \\
+Simulated annealing & 2.1358 $\pm$ 0.0030 & 2.1450 & 2.31 & $<0.001$ \\
+Greedy start & 1.9486 $\pm$ 0.0000 & 1.9486 & 11.50 & $<0.001$ \\
+Top-K & 1.9416 $\pm$ 0.0000 & 1.9416 & 11.88 & $<0.001$ \\
+Binary GA & 1.9988 $\pm$ 0.0048 & 2.0066 & 8.81 & $<0.001$ \\
+Random search & 1.6277 $\pm$ 0.0083 & 1.6439 & 26.15 & $<0.001$ \\
+Vanilla BPSO & 1.3418 $\pm$ 0.0247 & 1.3905 & 38.79 & $<0.001$ \\
 \bottomrule
 \end{tabular*}
 \end{table}}

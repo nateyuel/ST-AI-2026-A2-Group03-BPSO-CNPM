@@ -256,8 +256,10 @@ def level_a(folder):
         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\nOptimizer & 10 & 50 & 100 & 10 & 50 & W/T/L", body))
 
     hit = defaultdict(list)
+    anchor_scores = defaultdict(lambda: defaultdict(dict))
     fnr, shared, early = defaultdict(list), [], defaultdict(list)
     curves = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    finals = defaultdict(dict)
     for path in logs:
         picks = {}
         with gzip.open(path, "rt") as stream:
@@ -269,6 +271,7 @@ def level_a(folder):
                     hit[r["dataset"], m].append((r["optimality_gap"], r["optimality_gap"] < 1e-9))
                     continue
                 fnr[case, m].append(100 * r["fnr_selected"])
+                anchor_scores[case][m][r["seed"], r["anchor_index"]] = -r["fitness"]
                 if m in ("bpso_cnpm", "window_topk"):
                     picks[m, r["seed"], r["anchor_index"]] = set(r["selected_pool_positions"])
                 for e in r["convergence"]:
@@ -302,11 +305,33 @@ def level_a(folder):
         "W/T/L as in Table~\\ref{tab:rq1_detail}.",
         "lrrrrr", " & \\multicolumn{2}{c}{CIFAR-100} & \\multicolumn{2}{c}{STL-10} & \\\\\n"
         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\nOptimizer & Gap (\\%) & Hit (\\%) & Gap (\\%) & Hit (\\%) & W/T/L", body))
-    return out, curves
+    body = []
+    for i, (case, title) in enumerate(((("cifar100", 100), "CIFAR-100, epoch 100"), (("stl10", 50), "STL-10, epoch 50"))):
+        body += ["\\midrule"] * bool(i) + [f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\"]
+        known = defaultdict(lambda: float("-inf"))
+        for scores in anchor_scores[case].values():
+            for (_, anchor), value in scores.items():
+                known[anchor] = max(known[anchor], value)
+        for m, label in order:
+            m, label = ("window_topk", "Greedy start") if m == "swarm_off" else (m, label)
+            scores = anchor_scores[case][m]
+            means = [st.fmean(v for (s, _), v in scores.items() if s == seed) for seed in range(30)]
+            finals[case][m] = means
+            gap = 100 * st.fmean((known[a] - v) / known[a] for (_, a), v in scores.items())
+            put(f"la.refgap.{m}.{SHORT[case[0]]}", gap)
+            body.append(" & ".join([label, f"{st.fmean(means):.4f} $\\pm$ {st.stdev(means):.4f}", f"{max(means):.4f}", f"{gap:.2f}",
+                                    "ref." if m == "bpso_cnpm" else ptext(data[case, 128, m]["p_holm"])]) + " \\\\")
+    out.append(table("finalTableStats", "tab:rq1_stats",
+        "Statistics of the final score over 30 independent runs at $P=128$ and $K=32$; higher is better. Best is the best of the 30 run means. "
+        "Gap is the mean distance to the best solution that any method found for the same anchor, which is not a proven optimum. "
+        "$p$ is the Holm-corrected paired Wilcoxon test against BPSO-CNPM.",
+        "lrrrr", "Optimizer & Mean $\\pm$ std & Best & Gap (\\%) & $p$", body))
+    return out, curves, finals
 
 
-def plot_search(curves, out_dir):
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.5))
+def plot_search(curves, finals, out_dir):
+    fig, grid = plt.subplots(2, 2, figsize=(8.6, 5.9), height_ratios=(1.25, 1))
+    axes = grid[0]
     labels = [("bpso_cnpm", "BPSO-CNPM"), ("simulated_annealing", "Simulated annealing"), ("binary_ga", "Binary GA"),
               ("window_topk", "Greedy start"), ("random_k", "Random search"), ("vanilla_bpso", "Vanilla BPSO")]
     for ax, case, title in zip(axes, (("cifar100", 100), ("stl10", 50)), ("CIFAR-100, epoch 100", "STL-10, epoch 50")):
@@ -326,9 +351,20 @@ def plot_search(curves, out_dir):
             ax.fill_between(xs, y - e, y + e, color=METHOD_COLORS[m], alpha=0.18, lw=0)
         ax.set_title(title); ax.set_xlabel("Score evaluations per anchor"); ax.set_xlim(0, 1000); ax.grid(alpha=0.25)
     axes[0].set_ylabel("Best score $F$ (higher is better)")
+    boxes = [("bpso_cnpm", "BPSO-CNPM"), ("simulated_annealing", "Simulated\nannealing"), ("binary_ga", "Binary\nGA"),
+             ("window_topk", "Greedy\nstart"), ("topk", "Top-K")]
+    for ax, case in zip(grid[1], (("cifar100", 100), ("stl10", 50))):
+        drawn = ax.boxplot([finals[case][m] for m, _ in boxes], patch_artist=True, widths=0.55,
+                           medianprops={"color": "black"}, flierprops={"markersize": 3})
+        for patch, (m, _) in zip(drawn["boxes"], boxes):
+            patch.set_facecolor(METHOD_COLORS[m])
+            patch.set_alpha(0.6)
+        ax.set_xticks(range(1, len(boxes) + 1), [label for _, label in boxes])
+        ax.grid(axis="y", alpha=0.25)
+    grid[1][0].set_ylabel("Final score $F$ per seed")
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, loc="lower center", ncol=6, frameon=False, fontsize=8, columnspacing=1.2, handlelength=1.6)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     return _save_figure(fig, out_dir, "f2_search_final")
 
 
@@ -362,14 +398,14 @@ def main():
     parser.add_argument("--figures", type=Path, default=REPO / "figures")
     args = parser.parse_args()
     runs = load_level_b(args.final_dir)
-    tables, curves = level_a(args.level_a_dir)
+    tables, curves, finals = level_a(args.level_a_dir)
     tables += level_b(runs) + pilot()
     lines = ["% GENERATED by analysis/final_results.py. Do not edit by hand.", "\\makeatletter",
              "\\newcommand{\\fin}[1]{\\ifcsname fin@#1\\endcsname\\csname fin@#1\\endcsname\\else\\errmessage{Unknown result #1}\\fi}"]
     lines += [f"\\@namedef{{fin@{k}}}{{{v}}}" for k, v in KEYS.items()] + ["\\makeatother", ""]
     args.output.write_text("\n".join(lines) + "\n" + "\n".join(tables))
     _configure_style()
-    for path in plot_search(curves, args.figures) + plot_training(runs, args.figures):
+    for path in plot_search(curves, finals, args.figures) + plot_training(runs, args.figures):
         print("wrote", path)
     print(f"wrote {len(tables)} tables and {len(KEYS)} numbers to {args.output}")
 
