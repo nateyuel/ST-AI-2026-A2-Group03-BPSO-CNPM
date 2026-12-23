@@ -1,0 +1,51 @@
+# E3 additional baseline config: CIFAR-10 (FNC and in-batch MoCHi)
+# Mirrors final Level B training settings without modifying existing configs.
+dataset: cifar10
+data_dir: ./data
+batch_size: 256
+epochs: 100
+warmup_epochs: 10
+num_workers: 2
+val_split: false
+
+# Optimizer & SSL (identical to final Level B runs)
+base_lr: 0.06
+momentum: 0.9
+weight_decay: 0.0005
+tau: 0.2
+proj_dim: 128
+amp: true
+deterministic: false
+
+# Subset / Debiased Baseline Settings (kept for fair shared-config compatibility)
+num_negatives: 32
+neg_weight: 1.0
+tau_plus: 0.01
+hcl_beta: 1.0
+
+# FNC (2-view in-batch adaptation of Huynh et al., WACV 2022)
+fnc_mode: elimination
+fnc_agg: support
+fnc_strategy: combined
+fnc_fn_topk: 10
+fnc_fn_threshold: 0.7
+
+# MoCHi (in-batch SimCLR adaptation of Kalantidis et al., NeurIPS 2020)
+mochi_n: 64
+mochi_s: 64
+mochi_s_prime: 32
+mochi_beta_max: 0.5
+mochi_warmup_epochs: 10
+
+# Evaluation & Logging (isolated from earlier logs/checkpoints)
+probe_epochs: 100
+probe_lr: 0.1
+knn_k: 200
+eval_every: 10
+ckpt_every: 10
+save_last_every: 5
+snapshot_epochs: []
+snapshot_samples: 5000
+log_dir: logs/e3
+ckpt_dir: checkpoints_e3
+snapshot_dir: snapshots

@@ -22,6 +22,7 @@ from cnpm.data.loaders import (
     get_ssl_loader,
 )
 from cnpm.engine.bpso_cnpm import BPSOConfig
+from cnpm.ssl.baselines_e3 import FNCConfig, MoCHiConfig, isolated_eval_rng
 from cnpm.ssl.linear_probe import run_frozen_evaluation
 from cnpm.ssl.losses import ContrastiveLoss, SelectorFn
 from cnpm.ssl.simclr import SimCLRResNet18
@@ -287,6 +288,28 @@ def train_level_b(
         dpp_eps=float(config.get("dpp_eps", 1e-3)),
         abc_cycles=int(config.get("abc_cycles", 0)),
     )
+    fnc_cfg = (
+        FNCConfig(
+            mode=str(config.get("fnc_mode", "elimination")),
+            agg=str(config.get("fnc_agg", "support")),
+            strategy=str(config.get("fnc_strategy", "combined")),
+            fn_topk=int(config.get("fnc_fn_topk", 10)),
+            fn_threshold=float(config.get("fnc_fn_threshold", 0.7)),
+        )
+        if method.lower() == "fnc"
+        else None
+    )
+    mochi_cfg = (
+        MoCHiConfig(
+            n_hard=int(config.get("mochi_n", 64)),
+            s=int(config.get("mochi_s", 64)),
+            s_prime=int(config.get("mochi_s_prime", 32)),
+            beta_max=float(config.get("mochi_beta_max", 0.5)),
+            warmup_epochs=int(config.get("mochi_warmup_epochs", warmup_epochs)),
+        )
+        if method.lower() == "mochi"
+        else None
+    )
     criterion = ContrastiveLoss(
         method=method,
         tau=tau,
@@ -296,6 +319,8 @@ def train_level_b(
         bpso_cfg=bpso_cfg,
         bpso_selector=bpso_selector,
         neg_weight=neg_weight,
+        fnc_cfg=fnc_cfg,
+        mochi_cfg=mochi_cfg,
     )
 
     optimizer = torch.optim.SGD(
@@ -416,12 +441,44 @@ def train_level_b(
                 "val_split": val_split,
             },
         }
+        if fnc_cfg is not None:
+            record["config"].update(
+                {
+                    "fnc_mode": fnc_cfg.mode,
+                    "fnc_agg": fnc_cfg.agg,
+                    "fnc_strategy": fnc_cfg.strategy,
+                    "fnc_fn_topk": fnc_cfg.fn_topk,
+                    "fnc_fn_threshold": fnc_cfg.fn_threshold,
+                }
+            )
+        if mochi_cfg is not None:
+            record["config"].update(
+                {
+                    "mochi_n": mochi_cfg.n_hard,
+                    "mochi_s": mochi_cfg.s,
+                    "mochi_s_prime": mochi_cfg.s_prime,
+                    "mochi_beta_max": mochi_cfg.beta_max,
+                    "mochi_warmup_epochs": mochi_cfg.warmup_epochs,
+                }
+            )
         for k, vals in extra_metric_lists.items():
             if vals:
                 record[k] = float(np.mean(vals))
 
         is_eval_epoch = (eval_every > 0 and epoch % eval_every == 0) or (epoch == epochs)
         if is_eval_epoch:
+            # Isolate global torch RNG and switch criterion to eval mode for E3 baselines;
+            # labeled_ssl_loader always carries labels, so record["fnr_selected"] is populated
+            # and the original block below is naturally skipped.
+            if method.lower() in ("fnc", "mochi") and record["fnr_selected"] is None and labeled_ssl_loader is not None:
+                with isolated_eval_rng(criterion):
+                    labeled_metrics = evaluate_labeled_fnr(
+                        model, criterion, labeled_ssl_loader, device, epoch, epochs
+                    )
+                if labeled_metrics.get("fnr_selected") is not None:
+                    record["fnr_selected"] = labeled_metrics["fnr_selected"]
+                if record["mean_hardness"] is None and labeled_metrics.get("mean_hardness") is not None:
+                    record["mean_hardness"] = labeled_metrics["mean_hardness"]
             if record["fnr_selected"] is None and labeled_ssl_loader is not None:
                 labeled_metrics = evaluate_labeled_fnr(
                     model, criterion, labeled_ssl_loader, device, epoch, epochs
