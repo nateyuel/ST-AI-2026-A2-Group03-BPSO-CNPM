@@ -11,6 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from cnpm.engine.bpso_cnpm import BPSOConfig, select_negatives as default_bpso_selector
+from cnpm.ssl.baselines_e3 import FNCConfig, MoCHiConfig, fnc_loss, mochi_loss
 
 SelectorFn = Callable[
     [torch.Tensor, int, int, BPSOConfig],
@@ -23,6 +24,7 @@ BPSO_VARIANTS = {
     "bpso_cnpm_no_repair": {"repair_enabled": False},
 }
 SUPPORTED_METHODS = ("simclr", "random_k", "topk", "dcl", "hcl", *BPSO_VARIANTS)
+SUPPORTED_METHODS = SUPPORTED_METHODS + ("fnc", "mochi")
 
 
 def _build_candidate_indices(two_b: int, device: torch.device) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -69,6 +71,8 @@ class ContrastiveLoss(nn.Module):
         bpso_cfg: Optional[BPSOConfig] = None,
         bpso_selector: Optional[SelectorFn] = None,
         neg_weight: float = 1.0,
+        fnc_cfg: Optional[FNCConfig] = None,
+        mochi_cfg: Optional[MoCHiConfig] = None,
     ) -> None:
         super().__init__()
         self.method = method.lower()
@@ -82,6 +86,8 @@ class ContrastiveLoss(nn.Module):
             raise ValueError("neg_weight must be positive.")
         self.neg_weight = float(neg_weight)
         self.bpso_cfg = bpso_cfg or BPSOConfig(num_negatives=self.num_negatives)
+        self.fnc_cfg = fnc_cfg or FNCConfig()
+        self.mochi_cfg = mochi_cfg or MoCHiConfig()
         if bpso_selector is None and self.method in BPSO_VARIANTS:
             bpso_selector = functools.partial(default_bpso_selector, **BPSO_VARIANTS[self.method])
         self.bpso_selector = bpso_selector or default_bpso_selector
@@ -93,6 +99,7 @@ class ContrastiveLoss(nn.Module):
         labels: Optional[torch.Tensor] = None,
         epoch: int = 1,
         total_epochs: int = 100,
+        generator: Optional[torch.Generator] = None,
     ) -> Tuple[torch.Tensor, Dict[str, Optional[float]]]:
         """Compute loss in float32 and return (loss, diagnostics)."""
         if z1.shape != z2.shape:
@@ -135,6 +142,33 @@ class ContrastiveLoss(nn.Module):
 
             metrics = _compute_selection_metrics(sim_det, neg_candidates, labels)
             return loss, metrics
+
+        if self.method == "fnc":
+            return fnc_loss(
+                z=z,
+                z_det=z_det,
+                sim_det=sim_det,
+                pos_idx=pos_idx,
+                neg_candidates=neg_candidates,
+                tau=self.tau,
+                cfg=self.fnc_cfg,
+                labels=labels,
+            )
+
+        if self.method == "mochi":
+            return mochi_loss(
+                z=z,
+                z_det=z_det,
+                sim_det=sim_det,
+                pos_idx=pos_idx,
+                neg_candidates=neg_candidates,
+                tau=self.tau,
+                epoch=epoch,
+                cfg=self.mochi_cfg,
+                labels=labels,
+                generator=generator,
+                training=self.training,
+            )
 
         # Subset-mining methods: random_k, topk, bpso_cnpm
         k = min(self.num_negatives, neg_candidates.shape[1])
