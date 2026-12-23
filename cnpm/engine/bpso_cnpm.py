@@ -47,6 +47,7 @@ class BPSOConfig:
     cos_fn: float = 0.7
     dpp_eps: float = 1e-3
     abc_cycles: int = 0           # ABC 1-swap cycles after the swarm (2M evaluations each)
+    mask_off: bool = False        # Disable hard_mask while keeping fn_aware objective weights
 
 
 @torch.no_grad()
@@ -104,6 +105,8 @@ def select_negatives(
     use_dpp = cfg.objective == "debiased_dpp"
     if not isinstance(cfg.abc_cycles, int) or isinstance(cfg.abc_cycles, bool) or cfg.abc_cycles < 0:
         raise ValueError("abc_cycles must be a nonnegative integer.")
+    if not isinstance(cfg.mask_off, bool):
+        raise ValueError("mask_off must be a boolean.")
     if cfg.abc_cycles and not repair_enabled:
         raise ValueError("ABC refinement requires exact-K repair.")
     if use_dpp and not repair_enabled:
@@ -126,10 +129,12 @@ def select_negatives(
         pool = build_pools(a, cfg.pool_size, generator, z.device)
         similarities, candidates = gather_pool(z, pool)
         collisions = collision_scores(z, pool, cfg.knn_k)
-        if fn_aware:
+        if fn_aware and not cfg.mask_off:
             mask = hard_mask(similarities, collisions, cfg.delta, cfg.delta_sim, cfg.num_negatives)
-        else:
+        elif not fn_aware:
             cfg = replace(cfg, lambda_fn=0.0, cos_fn=1.01)
+            mask = torch.zeros_like(similarities, dtype=torch.bool)
+        else:
             mask = torch.zeros_like(similarities, dtype=torch.bool)
         low, high = curriculum_window(epoch, total_epochs)
         distances = window_distance(similarities, low, high)
@@ -163,8 +168,11 @@ def select_negatives(
             stats["mean_redundancy"] = terms["R"]
             stats["mean_curriculum_distance"] = terms["W"]
         if fn_aware:
-            original_mask = (collisions > cfg.delta) | (similarities > cfg.delta_sim)
-            stats["mask_relaxed_anchor_fraction"] = float((original_mask & ~mask).any(dim=1).float().mean().item())
+            if cfg.mask_off:
+                stats["mask_relaxed_anchor_fraction"] = 0.0
+            else:
+                original_mask = (collisions > cfg.delta) | (similarities > cfg.delta_sim)
+                stats["mask_relaxed_anchor_fraction"] = float((original_mask & ~mask).any(dim=1).float().mean().item())
         return selected, stats
 
 

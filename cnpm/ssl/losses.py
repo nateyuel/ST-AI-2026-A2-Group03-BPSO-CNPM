@@ -21,6 +21,7 @@ BPSO_VARIANTS = {
     "bpso_cnpm": {},
     "bpso_cnpm_no_fn": {"fn_aware": False},
     "bpso_cnpm_no_repair": {"repair_enabled": False},
+    "bpso_cnpm_dcl": {},
 }
 SUPPORTED_METHODS = ("simclr", "random_k", "topk", "dcl", "hcl", *BPSO_VARIANTS)
 
@@ -163,13 +164,22 @@ class ContrastiveLoss(nn.Module):
                         f"BPSO selector returned shape {selected_idx.shape}, expected {(two_b, k)}"
                     )
 
-        # Subset InfoNCE loss (gradients flow through z on positive + selected K negatives)
-        pos_logit = ((z * z[pos_idx]).sum(dim=-1, keepdim=True)) / self.tau  # (2B, 1)
-        neg_logits = ((z.unsqueeze(1) * z[selected_idx]).sum(dim=-1)) / self.tau  # (2B, K)
-        neg_logits = neg_logits + math.log(self.neg_weight)
-        logits = torch.cat([pos_logit, neg_logits], dim=1)
-        targets = torch.zeros(two_b, dtype=torch.long, device=z.device)
-        loss = F.cross_entropy(logits, targets)
+        if self.method == "bpso_cnpm_dcl":
+            pos_sim = (z * z[pos_idx]).sum(dim=-1)  # (2B,)
+            neg_sim = (z.unsqueeze(1) * z[selected_idx]).sum(dim=-1)  # (2B, K)
+            pos_exp = torch.exp(pos_sim / self.tau)
+            neg_exp = torch.exp(neg_sim / self.tau)
+            ng = (-self.tau_plus * k * pos_exp + neg_exp.sum(dim=-1)) / (1.0 - self.tau_plus)
+            ng = torch.clamp(ng, min=k * math.exp(-1.0 / self.tau))
+            loss = (-torch.log(pos_exp / (pos_exp + self.neg_weight * ng))).mean()
+        else:
+            # Subset InfoNCE loss (gradients flow through z on positive + selected K negatives)
+            pos_logit = ((z * z[pos_idx]).sum(dim=-1, keepdim=True)) / self.tau  # (2B, 1)
+            neg_logits = ((z.unsqueeze(1) * z[selected_idx]).sum(dim=-1)) / self.tau  # (2B, K)
+            neg_logits = neg_logits + math.log(self.neg_weight)
+            logits = torch.cat([pos_logit, neg_logits], dim=1)
+            targets = torch.zeros(two_b, dtype=torch.long, device=z.device)
+            loss = F.cross_entropy(logits, targets)
 
         metrics = _compute_selection_metrics(sim_det, selected_idx, labels)
         metrics.update(extra_stats)
