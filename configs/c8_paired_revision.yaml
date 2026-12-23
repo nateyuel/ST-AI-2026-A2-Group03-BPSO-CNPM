@@ -1,0 +1,28 @@
+# Template for future runs. Refuses analysis until the complete paired matrix exists.
+# Paths are relative to this manifest, not the shell's current directory.
+datasets: [cifar10, cifar100, stl10]
+seeds: [0, 1, 2, 3, 4]
+reference_method: bpso
+baselines: [greedy, simclr, topk]
+metric: linear_probe_top1
+higher_is_better: true
+matched_config_fields: [batch_size, val_split]
+bootstrap_repetitions: 10000
+bootstrap_seed: 0
+overall_resampling: within_dataset
+# Add allowed_commits: [the exact short/full identifier used in release logs]
+# before final analysis. Expand the baseline list only before running experiments.
+run_patterns:
+  - method: bpso
+    logged_method: bpso_cnpm
+    path: ../logs/revision/bpso/{dataset}_bpso_cnpm_seed{seed}.jsonl
+    expected_config: {objective: debiased_dpp, neg_weight: 16.0, swarm_iters: 15}
+  - method: greedy
+    logged_method: bpso_cnpm
+    path: ../logs/revision/greedy/{dataset}_bpso_cnpm_seed{seed}.jsonl
+    expected_config: {objective: debiased_dpp, neg_weight: 16.0, swarm_iters: 0, swarm_size: 1}
+  - method: simclr
+    path: ../logs/revision/simclr/{dataset}_simclr_seed{seed}.jsonl
+  - method: topk
+    path: ../logs/revision/topk/{dataset}_topk_seed{seed}.jsonl
+    expected_config: {neg_weight: 16.0}
