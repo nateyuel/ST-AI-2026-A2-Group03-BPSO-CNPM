@@ -442,6 +442,8 @@ def train_level_b(
                 "val_split": val_split,
             },
         }
+        if bpso_cfg.mask_off:
+            record["config"]["mask_off"] = True
         if fnc_cfg is not None:
             record["config"].update(
                 {

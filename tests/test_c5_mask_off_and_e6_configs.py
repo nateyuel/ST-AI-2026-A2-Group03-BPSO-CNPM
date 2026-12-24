@@ -9,6 +9,7 @@ import torch
 
 from cnpm.engine import bpso_cnpm as bpso_mod
 from cnpm.engine.bpso_cnpm import BPSOConfig, select_negatives
+from cnpm.engine.fitness import build_distinct_pools, build_strided_pools
 
 
 def test_mask_off_true_disables_hard_mask_but_preserves_cos_fn_and_lambda_div(monkeypatch):
@@ -78,9 +79,9 @@ def test_all_10_e6_configs_load_with_valid_one_factor_diffs():
         "e6_cifar100_p128_k8.yaml": {"num_negatives": 8},
         "e6_cifar100_p128_k16.yaml": {"num_negatives": 16},
         "e6_cifar100_p128_k64.yaml": {"num_negatives": 64},
-        "e6_cifar100_p256_k32.yaml": {"pool_size": 256, "num_negatives": 32},
-        "e6_cifar100_p256_k128.yaml": {"pool_size": 256, "num_negatives": 128},
-        "e6_cifar100_p256_k128_swarm.yaml": {"pool_size": 256, "num_negatives": 128, "swarm_iters": 15},
+        "e6_cifar100_p256_k32.yaml": {"pool_size": 255, "num_negatives": 32},
+        "e6_cifar100_p256_k128.yaml": {"pool_size": 255, "num_negatives": 128},
+        "e6_cifar100_p256_k128_swarm.yaml": {"pool_size": 255, "num_negatives": 128, "swarm_iters": 15},
     }
     base = {
         "dataset": "cifar100", "pool_size": 128, "num_negatives": 32, "neg_weight": 16.0,
@@ -96,3 +97,35 @@ def test_all_10_e6_configs_load_with_valid_one_factor_diffs():
         assert cfg["ckpt_dir"] == f"checkpoints_e6/{stem}"
         for k, v in base.items():
             assert cfg[k] == overrides.get(k, v), f"{filename}: mismatch on {k}"
+        # Verify the configured pool and budget are actually constructible at batch_size.
+        gen = torch.Generator().manual_seed(0)
+        pool_fn = build_distinct_pools if cfg["pool_mode"] == "distinct" else build_strided_pools
+        pool = pool_fn(2 * cfg["batch_size"], cfg["pool_size"], gen, "cpu")
+        assert pool.shape == (2 * cfg["batch_size"], cfg["pool_size"])
+        assert 1 <= cfg["num_negatives"] <= cfg["pool_size"]
+
+
+def test_e3_dcl_selected_configs_cover_all_three_datasets():
+    expected = {
+        "e3_dcl_selected_base.yaml": ("cifar100", 100, 10),
+        "e3_dcl_selected_cifar10.yaml": ("cifar10", 100, 10),
+        "e3_dcl_selected_stl10.yaml": ("stl10", 50, 5),
+    }
+    configs_dir = Path("configs")
+    for filename, (dataset, epochs, warmup) in expected.items():
+        cfg = yaml.safe_load((configs_dir / filename).read_text(encoding="utf-8"))
+        assert cfg["dataset"] == dataset
+        assert cfg["epochs"] == epochs
+        assert cfg["warmup_epochs"] == warmup
+        assert cfg["tau_plus"] == 0.01
+        assert cfg["neg_weight"] == 16.0
+        assert cfg["objective"] == "debiased_dpp"
+        assert cfg["pool_mode"] == "distinct"
+        assert cfg["pool_size"] == 128
+        assert cfg["num_negatives"] == 32
+        assert cfg["lambda_div"] == 0.05
+        assert cfg["cos_fn"] == 0.7
+        assert cfg["mask_off"] is False
+        assert cfg["val_split"] is False
+        assert cfg["snapshot_epochs"] == []
+        assert cfg["ckpt_every"] == 0
