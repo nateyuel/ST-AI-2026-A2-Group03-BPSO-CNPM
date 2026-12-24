@@ -287,6 +287,7 @@ def train_level_b(
         cos_fn=float(config.get("cos_fn", 0.7)),
         dpp_eps=float(config.get("dpp_eps", 1e-3)),
         abc_cycles=int(config.get("abc_cycles", 0)),
+        mask_off=bool(config.get("mask_off", False)),
     )
     fnc_cfg = (
         FNCConfig(
