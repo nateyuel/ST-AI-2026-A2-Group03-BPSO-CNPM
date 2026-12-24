@@ -7,9 +7,18 @@ Use the existing environment after installing `requirements.txt`.
 **C9 — check the combined code before any Kaggle run**
 
 All 48 local final-run logs identify `917f6b7`. The reference fixture was generated
-from Git commit `917f6b78cb6e98ee558f35a499a3b08e922ef674` in an isolated temporary
-directory, using that commit's loss and engine sources. Tests do not generate expected
-values from current code. The fixture records the source hashes and PyTorch version.
+from Git commit `917f6b78cb6e98ee558f35a499a3b08e922ef674`. The matching historical
+loss and engine sources are bundled in `tests/fixtures/c9_reference_sources.json`.
+Tests verify every file against the original fixture's source hashes, then run that
+historical code in an isolated temporary directory using the current Python/PyTorch
+installation and one CPU thread. They compare it with the current implementation
+under the same conditions. Expected values never come from the current implementation.
+No Git history or network is required for normal tests.
+
+This same-platform reference avoids treating Linux-specific RNG hashes and stochastic
+search trajectories as universal Windows/macOS expectations. It retains strict
+selection/RNG equality and the existing numerical tolerances; it does not skip tests
+on another OS. The original Linux numerical fixture remains unchanged as provenance.
 
 The compact regression cases exercise SimCLR, Random-K, Top-K, DCL, HCL, the
 windowed BPSO variants, final log-det BPSO, greedy start, ABC, and mask relaxation.
@@ -47,7 +56,7 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m experiments.c9_regressio
   --freeze-reference /tmp/c9-reference-review.json
 ```
 
-Do not replace the frozen fixture merely to make a failure pass. Investigate changes
+Do not replace the frozen fixtures merely to make a failure pass. Investigate changes
 in methods, RNG use, dependency versions or numerical behavior first. Normal tests
 do not require historical Git objects or network access; regeneration does.
 
